@@ -1,100 +1,49 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code when working in this repository.
 
 ## Project Overview
 
-This is the personal website for Majdi Rabia (xyzdata), a freelance data engineering and analytics consultant. The site is a static, single-page application built with vanilla HTML and CSS (no build tools or frameworks).
+Marketing site for xyzdata (https://xyzdata.co), a data consultancy for
+multi-site attractions operators: theme parks, water parks, ski resorts, zoos &
+aquariums, family entertainment centers. Founder: Majdi Rabia, Paris.
 
-**Brand Voice:** Direct, conversational, first-person ("I" not "we"). Majdi's tagline is "I get things done"—the site should reflect action-oriented pragmatism with technical credibility. No corporate speak or marketing fluff.
+**Positioning:** "One reliable revenue and attendance picture across every
+site." We unify ticketing, F&B and retail data from every POS into one tested
+model, so adding a new site is a mapping exercise, not a rebuild.
 
-## Architecture
+Static single page, vanilla HTML + CSS, no build step. Deployed by GitHub Pages
+from the `main` branch (CNAME `xyzdata.co`).
 
-**Static Single-Page Site:**
-- `index.html` - Main HTML file containing all page sections
-- `styles.css` - Complete stylesheet with responsive design
-- SVG/PNG assets for branding
+## Files
 
-**Page Structure:**
-The site follows a single-page layout with anchor navigation:
-1. Header - Sticky navigation with logo and section links
-2. Hero - Direct value proposition with client logos and free audit offer
-3. Expertise - Three core capabilities cards (what I do)
-4. About - Personal story section (who I am, why I do this)
-5. Services - Six service offerings in a grid
-6. Approach - Three-step timeline showing methodology (includes free audit mention)
-7. Contact - Two-column layout with free audit mention and Formspree form
-8. Footer - Personal branding with "I get things done" tagline
+- `index.html` — the whole page, in section order:
+  header · hero (with CSS flow diagram) · problem (3 cards) · what we do
+  (3 fixed-scope steps) · systems · proof (anonymised) · about · final CTA · footer
+- `styles.css` — mobile-first; base styles are the phone layout, `@media
+  (min-width: 640px)` and `(min-width: 900px)` add the wider layouts
+- `xyzdata-logo.svg`, `favicon.svg` — brand assets
 
-**Design System:**
-CSS custom properties in `:root` define the color palette and design tokens:
-- Primary blue (`--primary: #0066FF`) for CTAs and accents
-- Dark theme (`--dark: #0A0A0F`) for text and backgrounds
-- Gray scale system (`--gray-50` through `--gray-900`)
-- Accent colors for hover states (purple, pink)
+## Design rules
 
-**Responsive Breakpoints:**
-- Desktop: Default (1280px max-width container)
-- Tablet: 1024px and below
-- Mobile: 768px and below
-- Small mobile: 480px and below
+- One accent colour: `--accent: #0066FF`. Everything else is ink/grey/white.
+- Lots of whitespace. No stock photos, no gradients, no decorative icons.
+- Inter for type. Headings tight (`letter-spacing: -0.02em`).
+- Sizes come from `clamp()` and the two breakpoints; don't add more.
 
-## Development
+## Content rules
 
-**Local Development:**
-This is a static site with no build process. Open `index.html` directly in a browser or use a local server:
+- Voice is "we" (the consultancy), except the About section which is about Majdi.
+- Short sentences. Concrete over abstract. No marketing adjectives.
+- Offer is fixed-scope: Diagnostic (2 weeks, fixed price) → Unified Model build
+  (6–8 weeks) → Ongoing data lead (monthly). Keep those three; don't add services.
+- Proof section stays anonymised: no client names. Numbers must be real
+  (currently 6 parks, 7 POS providers from the Looping engagement).
+- CTA everywhere is "Book a 20-min call" → mailto:contact@xyzdata.co.
+- Diagram numbers in the hero are illustrative; never present them as results.
+
+## Local preview
+
 ```bash
-# Python 3
-python3 -m http.server 8000
-
-# Node (if http-server is installed)
-npx http-server -p 8000
+python3 -m http.server 8787
 ```
-
-**Contact Form:**
-The contact form submits to Formspree at `https://formspree.io/f/xblvdnrq`. Form handling is external; no backend code in this repository.
-
-## Key Patterns
-
-**CSS Organization:**
-Styles are organized by component/section with clear comment headers. Each section follows the pattern:
-- Reset/base styles at top
-- Component-specific styles grouped together
-- Responsive overrides at bottom in media queries
-
-**Hover Interactions:**
-Most interactive elements use subtle transforms and shadows:
-- Cards: `translateY(-8px)` on hover with shadow
-- Buttons: `translateY(-2px)` with colored glow
-- Icons: Background color transitions
-
-**Gradient Effects:**
-- Hero section uses animated radial gradient blob (`.hero-gradient`) with CSS keyframe animation
-- Timeline connectors use vertical gradients fading to transparent
-
-## Content Guidelines
-
-**Voice & Tone:**
-- Always use first-person "I" (Majdi speaking directly)
-- Direct and conversational—like talking to a colleague, not a client
-- Action-oriented: focus on what gets done, not what could be done
-- Honest and pragmatic: acknowledge tradeoffs, no overselling
-- Technical credibility without jargon
-
-**About Majdi:**
-- Background: Grew up in Paris ghetto, studied statistics at NUS Singapore, French engineering at ENSTA
-- Experience: Founded Fairphonic, worked with Givaudan, Mooncard, lemlist, BGC Partners, Capitalab
-- Expertise: Data engineering, Python pipelines, cloud infrastructure, AI/ML
-- Philosophy: Problem-solver, not data enthusiast. Data is a tool, not a passion
-- Approach: Hands-on builder who writes code and transfers knowledge
-- Offer: First 30min audit call is free
-- Based in Paris, works globally
-
-**Writing Style:**
-- Very short sentences. Fragment sentences are fine.
-- No adjectives unless necessary. No adverbs ever.
-- Concrete examples over abstract concepts
-- "Build" not "architect", "fix" not "optimize", "works" not "solution"
-- Remove words like "actually", "really", "truly", "innovative", "cutting-edge", "leverage"
-- If it sounds like AI wrote it or like corporate marketing, delete it and start over
-- Write like you're texting a friend, not pitching a client
