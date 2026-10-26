@@ -38,7 +38,9 @@ from the `main` branch (CNAME `xyzdata.co`).
 - Offer is fixed-scope: Diagnostic (2 weeks, fixed price) → Unified Model build
   (6–8 weeks) → Ongoing data lead (monthly). Keep those three; don't add services.
 - Proof section stays anonymised: no client names. Numbers must be real
-  (currently 6 parks, 7 POS providers from the Looping engagement).
+  (currently 6 parks, 7 POS providers from a past engagement).
+- Never name clients, their databases, or their POS/ticketing vendors anywhere
+  in the site or in this file.
 - CTA everywhere is "Book a 20-min call" → mailto:contact@xyzdata.co.
 - Diagram numbers in the hero are illustrative; never present them as results.
 
