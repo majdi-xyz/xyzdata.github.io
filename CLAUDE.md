@@ -18,17 +18,22 @@ from the `main` branch (CNAME `xyzdata.co`).
 ## Files
 
 - `index.html` — the whole page, in section order:
-  header · hero (with CSS flow diagram) · problem (3 cards) · what we do
-  (3 fixed-scope steps) · systems · proof (anonymised) · about · final CTA · footer
+  header · hero (inline SVG: the planet as a ride, a coaster track looping it,
+  data chips floating off it) · problem (three ticket stubs) · what we do
+  (three stops on a ride map) · systems · quiet proof line · about · CTA · footer
 - `styles.css` — mobile-first; base styles are the phone layout, `@media
   (min-width: 640px)` and `(min-width: 900px)` add the wider layouts
 - `xyzdata-logo.svg`, `favicon.svg` — brand assets
 
 ## Design rules
 
-- One accent colour: `--accent: #0066FF`. Everything else is ink/grey/white.
-- Lots of whitespace. No stock photos, no gradients, no decorative icons.
-- Inter for type. Headings tight (`letter-spacing: -0.02em`).
+- Concept: the planet is the attraction. Keep the theme-park metaphor light
+  (ride, stops, ticket stubs); never cartoonish.
+- Warm paper background, ink text, one accent (`--accent: #0066FF`).
+- Fraunces (serif) for headings, Inter for everything else. No icons, no
+  stock photos, no gradients beyond the globe shading.
+- The hero SVG is hand-written; cars ride the front arc with CSS `offset-path`
+  and stop under `prefers-reduced-motion`.
 - Sizes come from `clamp()` and the two breakpoints; don't add more.
 
 ## Content rules
@@ -37,12 +42,11 @@ from the `main` branch (CNAME `xyzdata.co`).
 - Short sentences. Concrete over abstract. No marketing adjectives.
 - Offer is fixed-scope: Diagnostic (2 weeks, fixed price) → Unified Model build
   (6–8 weeks) → Ongoing data lead (monthly). Keep those three; don't add services.
-- Proof section stays anonymised: no client names. Numbers must be real
-  (currently 6 parks, 7 POS providers from a past engagement).
+- No digits anywhere in visible copy: durations in words, no stats, no year.
+- Proof stays a single quiet sentence with nothing that identifies an operator.
 - Never name clients, their databases, or their POS/ticketing vendors anywhere
   in the site or in this file.
-- CTA everywhere is "Book a 20-min call" → mailto:contact@xyzdata.co.
-- Diagram numbers in the hero are illustrative; never present them as results.
+- CTA everywhere is "Book a short call" → mailto:contact@xyzdata.co.
 
 ## Local preview
 
