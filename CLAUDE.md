@@ -9,7 +9,7 @@ multi-site attractions operators: theme parks, water parks, ski resorts, zoos &
 aquariums, family entertainment centers. Founder: Majdi Rabia, Paris.
 
 **Positioning:** "One reliable revenue and attendance picture across every
-site." We unify ticketing, F&B and retail data from every POS into one tested
+site." I unify ticketing, F&B and retail data from every POS into one tested
 model, so adding a new site is a mapping exercise, not a rebuild.
 
 Static single page, vanilla HTML + CSS, no build step. Deployed by GitHub Pages
@@ -23,22 +23,26 @@ from the `main` branch (CNAME `xyzdata.co`).
   (three stops on a ride map) · systems · quiet proof line · about · CTA · footer
 - `styles.css` — mobile-first; base styles are the phone layout, `@media
   (min-width: 640px)` and `(min-width: 900px)` add the wider layouts
-- `xyzdata-logo.svg`, `favicon.svg` — brand assets
+- `xyzdata-logo.svg`, `favicon.svg` — brand assets, coloured with the accent
+- `og.png` — share image (1200×630), referenced by og:image / twitter:image
 
 ## Design rules
 
 - Concept: the planet is the attraction. Keep the theme-park metaphor light
   (ride, stops, ticket stubs); never cartoonish.
-- Warm paper background, ink text, one accent (`--accent: #0066FF`).
-- Fraunces (serif) for headings, Inter for everything else. No icons, no
-  stock photos, no gradients beyond the globe shading.
+- Warm paper (`#F4EFE6`), ink (`#1A1814`), one accent: ticket red-orange
+  (`--accent: #E4572E`). No blue anywhere, including the logo and favicon.
+- Fraunces (serif) for headings, Bricolage Grotesque for everything else. No
+  icons, no stock photos, no gradients beyond the globe shading.
+- Section dividers are dashed "ticket perforation" lines (`--perf`).
 - The hero SVG is hand-written; cars ride the front arc with CSS `offset-path`
   and stop under `prefers-reduced-motion`.
 - Sizes come from `clamp()` and the two breakpoints; don't add more.
 
 ## Content rules
 
-- Voice is "we" (the consultancy), except the About section which is about Majdi.
+- Voice is first person ("I", Majdi speaking). Keep "X, not Y" phrasing to
+  the hero only.
 - Short sentences. Concrete over abstract. No marketing adjectives.
 - Offer is fixed-scope: Diagnostic (2 weeks, fixed price) → Unified Model build
   (6–8 weeks) → Ongoing data lead (monthly). Keep those three; don't add services.
