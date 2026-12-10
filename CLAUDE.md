@@ -23,7 +23,10 @@ from the `main` branch (CNAME `xyzdata.co`).
   (three stops on a ride map) · systems · quiet proof line · about · CTA · footer
 - `styles.css` — mobile-first; base styles are the phone layout, `@media
   (min-width: 640px)` and `(min-width: 900px)` add the wider layouts
-- `xyzdata-logo.svg`, `favicon.svg` — brand assets, coloured with the accent
+- `xyzdata-logo.svg` — the logo: three rails (x, y, z) forming a coaster M, the
+  moon above the dip, hand-drawn retro-futurist lettering. All paths, no fonts.
+  Ink rails, accent moon. `xyzdata-logo-light.svg` / `@2x.png` are the versions
+  for dark backgrounds; `favicon.svg` is the one-rail version.
 - `og.png` — share image (1200×630), referenced by og:image / twitter:image
 
 ## Design rules
