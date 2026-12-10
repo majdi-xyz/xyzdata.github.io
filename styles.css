@@ -115,7 +115,7 @@ h3 { font-size: 24px; font-variation-settings: 'opsz' 48; }
     border-bottom: 1px solid var(--line);
 }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
-.nav-logo img { height: 38px; width: auto; }
+.nav-logo img { height: 46px; width: auto; }
 .nav-menu { display: none; gap: 28px; font-size: 15px; font-weight: 500; color: var(--ink-2); }
 .nav-menu a:hover { color: var(--ink); }
 
@@ -348,7 +348,7 @@ h3 { font-size: 24px; font-variation-settings: 'opsz' 48; }
 .footer { padding: 32px 0; border-top: 2px dashed var(--perf); }
 .footer-row { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
 .footer-row p { color: var(--ink-3); }
-.footer-logo { height: 32px; width: auto; }
+.footer-logo { height: 38px; width: auto; }
 
 /* ===================================
    Wider screens
