@@ -4,16 +4,16 @@
    =================================== */
 
 :root {
-    --accent: #356648;
-    --accent-dark: #274D36;
-    --ink: #402A1D;
-    --ink-2: #634C3C;
-    --ink-3: #7B6350;
-    --line: rgba(64, 42, 29, 0.18);
-    --perf: rgba(64, 42, 29, 0.42);
-    --paper: #F2EADB;
-    --paper-2: #E8DCC6;
-    --white: #FCF8F0;
+    --accent: #E4572E;
+    --accent-dark: #C2451F;
+    --ink: #1A1814;
+    --ink-2: #4A463F;
+    --ink-3: #7D776D;
+    --line: rgba(26, 24, 20, 0.16);
+    --perf: rgba(26, 24, 20, 0.38);
+    --paper: #F4EFE6;
+    --paper-2: #EBE4D7;
+    --white: #FFFFFF;
     --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
     --sans: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --max: 1200px;
@@ -109,7 +109,7 @@ h3 { font-size: 24px; font-variation-settings: 'opsz' 48; }
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(242, 234, 219, 0.88);
+    background: rgba(244, 239, 230, 0.86);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
@@ -299,8 +299,7 @@ h3 { font-size: 24px; font-variation-settings: 'opsz' 48; }
 
 /* quiet proof */
 .section-ink { background: var(--ink); color: var(--paper); border-top: 0; }
-.section-ink .kicker { color: rgba(242, 234, 219, 0.7); }
-.section-ink .kicker::before { background: #C99A6B; }
+.section-ink .kicker { color: rgba(244, 239, 230, 0.6); }
 .quote {
     font-family: var(--serif);
     font-size: clamp(22px, 3.2vw, 34px);

@@ -25,7 +25,7 @@ from the `main` branch (CNAME `xyzdata.co`).
   (min-width: 640px)` and `(min-width: 900px)` add the wider layouts
 - `xyzdata-logo.svg` — the logo: three rails (x, y, z) forming a coaster M, the
   moon above the dip, hand-drawn retro-futurist lettering. All paths, no fonts.
-  Rails brown, caramel, green; green moon. `xyzdata-logo-light.svg` / `@2x.png` are the versions
+  Ink rails, accent moon. `xyzdata-logo-light.svg` / `@2x.png` are the versions
   for dark backgrounds; `favicon.svg` is the one-rail version.
 - `og.png` — share image (1200×630), referenced by og:image / twitter:image
 
@@ -33,9 +33,8 @@ from the `main` branch (CNAME `xyzdata.co`).
 
 - Concept: the planet is the attraction. Keep the theme-park metaphor light
   (ride, stops, ticket stubs); never cartoonish.
-- Palette: beige (`#F2EADB`), brown ink (`#402A1D`), one accent: forest green
-  (`--accent: #356648`). Caramel (`#9A6A43`) only in the logo and small touches.
-  No black, orange or blue anywhere.
+- Warm paper (`#F4EFE6`), ink (`#1A1814`), one accent: ticket red-orange
+  (`--accent: #E4572E`). No blue anywhere, including the logo and favicon.
 - Fraunces (serif) for headings, Bricolage Grotesque for everything else. No
   icons, no stock photos, no gradients beyond the globe shading.
 - Section dividers are dashed "ticket perforation" lines (`--perf`).
