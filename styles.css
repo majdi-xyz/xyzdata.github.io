@@ -279,3 +279,9 @@ h3 { font-size: 21px; line-height: 1.25; }
 .scene .bar.on rect:first-child { fill: var(--yellow); }
 .hero-tip { font: 400 9px/1.6 var(--pixel); color: var(--ink-3); text-align: center; margin-top: 14px; text-transform: uppercase; }
 .screen-bar.playing .screen-hint { display: none; }
+.scene .lbl { fill: var(--white); }
+.scene.shake { animation: shake .26s linear; }
+@keyframes shake { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+@media (prefers-reduced-motion: reduce) { .scene.shake { animation: none; } }
+.scene .bar { transition: opacity .25s ease; }
+.scene.playing .bar:not(.on) { opacity: .45; }
