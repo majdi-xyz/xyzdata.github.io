@@ -6,7 +6,7 @@ Guidance for Claude Code when working in this repository.
 
 Marketing site for xyzdata (https://xyzdata.co): Majdi Rabia's data engineering
 practice in Paris. Audience includes international (notably Japanese) clients,
-so the site is in English with one Japanese line in the hero.
+so the site is in English. No Japanese text (Majdi removed it).
 
 **Positioning:** the whole data chain, end to end: ingestion, Snowflake or
 BigQuery, dbt models with tests, then BI and AI on top. dbt and Snowflake are
@@ -49,11 +49,14 @@ from the `main` branch (CNAME `xyzdata.co`).
 - Offer is fixed-scope: Diagnostic (two weeks, fixed price) → Build (about two
   months) → Run (monthly). Keep those three; don't add services.
 - Named clients, with Majdi's approval: Givaudan, Looping Experiences, Dohe
-  Global, The Forecasting Company, Mooncard. Don't add others without asking,
+  Global, The Forecasting Company, Mooncard, Behind the app (shown as text:
+  no official logo found). Don't add others without asking,
   and never name their internal databases or vendors.
 - Don't lead with former employers (no "ex-lemlist").
-- Reviews come from Majdi's Malt profile (4.7/5, three reviews). Never invent
-  review text; only quote reviews Majdi supplies.
+- Reviews come from Majdi's Malt profile (4.7/5: Francois, Givaudan, five
+  stars; Luca, Behind the app, five; Jean, Givaudan Digital Factory, four),
+  plus Alexandre Touzet's recommendation, quoted as Majdi supplied it. Never
+  invent review text.
 - CTA everywhere is "Book a short call" → mailto:contact@xyzdata.co.
 
 ## Local preview
