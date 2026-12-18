@@ -4,13 +4,13 @@ Guidance for Claude Code when working in this repository.
 
 ## Project Overview
 
-Marketing site for xyzdata (https://xyzdata.co), a data consultancy for
-multi-site attractions operators: theme parks, water parks, ski resorts, zoos &
-aquariums, family entertainment centers. Founder: Majdi Rabia, Paris.
+Marketing site for xyzdata (https://xyzdata.co): Majdi Rabia's data engineering
+practice in Paris. Audience includes international (notably Japanese) clients,
+so the site is in English with one Japanese line in the hero.
 
-**Positioning:** "One reliable revenue and attendance picture across every
-site." I unify ticketing, F&B and retail data from every POS into one tested
-model, so adding a new site is a mapping exercise, not a rebuild.
+**Positioning:** the whole data chain, end to end: ingestion, Snowflake or
+BigQuery, dbt models with tests, then BI and AI on top. dbt and Snowflake are
+the headline skills. Theme parks are one case among several, not the focus.
 
 Static single page, vanilla HTML + CSS, no build step. Deployed by GitHub Pages
 from the `main` branch (CNAME `xyzdata.co`).
@@ -18,9 +18,11 @@ from the `main` branch (CNAME `xyzdata.co`).
 ## Files
 
 - `index.html` — the whole page, in section order:
-  header · hero (inline SVG: the planet as a ride, a coaster track looping it,
-  data chips floating off it) · problem (three ticket stubs) · what we do
-  (three stops on a ride map) · systems · quiet proof line · about · CTA · footer
+  header · hero (headline + pixel-art "screen": a player runs up a bar chart
+  and dunks) · client logos · problem (X/Y/Z cards) · the chain (four levels;
+  dbt level is the highlighted "core") · selected work · how we work (three
+  stages) · Malt reviews · about · CTA ("Press start") · footer
+- `logos/` — client logos, shown in one colour via a CSS filter
 - `styles.css` — mobile-first; base styles are the phone layout, `@media
   (min-width: 640px)` and `(min-width: 900px)` add the wider layouts
 - `xyzdata-logo.svg` — the logo: X, Y, Z arcade buttons (blue, yellow, red) in
@@ -31,29 +33,27 @@ from the `main` branch (CNAME `xyzdata.co`).
 
 ## Design rules
 
-- Concept: the planet is the attraction. Keep the theme-park metaphor light
-  (ride, stops, ticket stubs); never cartoonish.
-- Warm paper (`#F4EFE6`), ink (`#1A1814`), one accent: ticket red-orange
-  (`--accent: #E4572E`). No blue in the page itself; the logo keeps
-  its own blue, yellow and red.
-- Fraunces (serif) for headings, Bricolage Grotesque for everything else. No
-  icons, no stock photos, no gradients beyond the globe shading.
-- Section dividers are dashed "ticket perforation" lines (`--perf`).
-- The hero SVG is hand-written; cars ride the front arc with CSS `offset-path`
-  and stop under `prefers-reduced-motion`.
+- Arcade style, after Sega and Konami: navy ink (`#14183A`), cream
+  (`#F6EFE2`), and the three button colours blue `#1F57E0`, yellow `#FFC62B`,
+  red `#E5322D`. No black-and-orange, no green, no purple.
+- Dela Gothic One for headings, Press Start 2P only for small HUD labels,
+  Bricolage Grotesque for body text.
+- Chunky 2px ink borders and hard drop shadows; buttons press down on click.
+- Pixel art is crisp (`shape-rendering: crispEdges`) and generated, not drawn
+  by hand in the HTML.
 - Sizes come from `clamp()` and the two breakpoints; don't add more.
 
 ## Content rules
 
-- Voice is first person ("I", Majdi speaking). Keep "X, not Y" phrasing to
-  the hero only.
-- Short sentences. Concrete over abstract. No marketing adjectives.
-- Offer is fixed-scope: Diagnostic (2 weeks, fixed price) → Unified Model build
-  (6–8 weeks) → Ongoing data lead (monthly). Keep those three; don't add services.
-- No digits anywhere in visible copy: durations in words, no stats, no year.
-- Proof stays a single quiet sentence with nothing that identifies an operator.
-- Never name clients, their databases, or their POS/ticketing vendors anywhere
-  in the site or in this file.
+- Voice is first person ("I", Majdi speaking). Short sentences, concrete.
+- Offer is fixed-scope: Diagnostic (two weeks, fixed price) → Build (about two
+  months) → Run (monthly). Keep those three; don't add services.
+- Named clients, with Majdi's approval: Givaudan, Looping Experiences, Dohe
+  Global, The Forecasting Company, Mooncard. Don't add others without asking,
+  and never name their internal databases or vendors.
+- Don't lead with former employers (no "ex-lemlist").
+- Reviews come from Majdi's Malt profile (4.7/5, three reviews). Never invent
+  review text; only quote reviews Majdi supplies.
 - CTA everywhere is "Book a short call" → mailto:contact@xyzdata.co.
 
 ## Local preview

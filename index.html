@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>xyzdata — Data for multi-site attractions operators</title>
-    <meta name="description" content="One reliable revenue and attendance picture across every site. I unify ticketing, F&B and retail data from every POS into one tested model for theme parks, water parks, ski resorts, zoos and family entertainment centers.">
-    <meta property="og:title" content="xyzdata — Data for multi-site attractions operators">
-    <meta property="og:description" content="Every park is a world of its own. Run them as one. Ticketing, F&B and retail from every POS, unified into one tested model.">
+    <title>xyzdata — dbt, Snowflake and the whole data chain</title>
+    <meta name="description" content="Majdi Rabia builds end-to-end data platforms: ingestion, Snowflake or BigQuery, dbt models with tests, then BI and AI on top. Senior data engineer in Paris, working in English with teams worldwide.">
+    <meta property="og:title" content="xyzdata — dbt, Snowflake and the whole data chain">
+    <meta property="og:description" content="End-to-end data platforms: ingestion, Snowflake, dbt, BI and AI. One senior engineer, from raw sources to numbers everyone trusts.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://xyzdata.co/">
     <meta property="og:image" content="https://xyzdata.co/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="A globe with a rollercoaster track looping around it. Every park is a world of its own. Run them as one.">
+    <meta property="og:image:alt" content="xyzdata: X, Y and Z arcade buttons next to a pixel-art player dunking off a bar chart.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="xyzdata — Data for multi-site attractions operators">
-    <meta name="twitter:description" content="Every park is a world of its own. Run them as one. Ticketing, F&B and retail from every POS, unified into one tested model.">
+    <meta name="twitter:title" content="xyzdata — dbt, Snowflake and the whole data chain">
+    <meta name="twitter:description" content="End-to-end data platforms: ingestion, Snowflake, dbt, BI and AI.">
     <meta name="twitter:image" content="https://xyzdata.co/og.png">
     <link rel="canonical" href="https://xyzdata.co/">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Press+Start+2P&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -32,8 +32,9 @@
                 <img src="xyzdata-logo.svg" alt="xyzdata" width="164" height="46">
             </a>
             <nav class="nav-menu" aria-label="Main">
-                <a href="#problem">The problem</a>
-                <a href="#ride">How it works</a>
+                <a href="#chain">The chain</a>
+                <a href="#work">Work</a>
+                <a href="#reviews">Reviews</a>
                 <a href="#about">About</a>
             </nav>
             <a href="#contact" class="btn btn-ink nav-cta">Book a call</a>
@@ -46,106 +47,27 @@
         <section class="hero">
             <div class="wrap hero-grid">
                 <div class="hero-copy">
-                    <p class="kicker">Data for multi-site attractions operators</p>
-                    <h1>Every park is a world of its own.<br><em>Run them as one.</em></h1>
-                    <p class="hero-sub">I unify ticketing, F&amp;B and retail data from every POS into one tested model, so adding a new site is a mapping exercise, not a rebuild.</p>
+                    <p class="hud">Data engineering · dbt · Snowflake</p>
+                    <h1>Your whole data chain, built to be trusted.</h1>
+                    <p class="hero-sub">I design and build end-to-end data platforms: ingestion, Snowflake or BigQuery, dbt models with tests, then dashboards and AI on top. One senior engineer, from raw sources to the numbers your leadership reads.</p>
                     <div class="hero-actions">
-                        <a href="#contact" class="btn btn-accent">Book a short call</a>
-                        <a href="#ride" class="link-arrow">How it works</a>
+                        <a href="#contact" class="btn btn-red">Book a short call</a>
+                        <a href="#chain" class="link-arrow">See the chain</a>
                     </div>
-                    <p class="hero-segments">Theme parks · Water parks · Ski resorts · Zoos &amp; aquariums · Family entertainment centers</p>
+                    <p class="jp" lang="ja">データを、ひとつに。</p>
                 </div>
-
-                <!-- The globe as a ride: a coaster track loops the planet, data floats off it -->
-                <div class="hero-art" aria-hidden="true">
-                    <svg class="globe" viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse">
-                                <circle cx="6.5" cy="6.5" r="1.7" fill="var(--accent)" opacity="0.5"/>
-                            </pattern>
-                            <clipPath id="globeClip"><circle cx="320" cy="340" r="178"/></clipPath>
-                            <radialGradient id="shade" cx="38%" cy="32%" r="78%">
-                                <stop offset="0" stop-color="var(--paper)" stop-opacity="0"/>
-                                <stop offset="0.62" stop-color="var(--paper)" stop-opacity="0"/>
-                                <stop offset="1" stop-color="var(--paper)" stop-opacity="0.92"/>
-                            </radialGradient>
-                        </defs>
-
-                        <!-- the back half of the orbit, behind the planet -->
-                        <g class="orbit" transform="rotate(-22 320 340)">
-                            <path class="rail" d="M30 340 A290 112 0 0 1 610 340"/>
-                            <path class="ties" d="M30 340 A290 112 0 0 1 610 340"/>
-                        </g>
-                        <!-- the looping: a vertical loop on the far side of the track -->
-                        <g class="orbit orbit-loop" transform="rotate(-22 320 340)">
-                            <path class="rail" d="M560 322 a40 48 0 1 1 1 0"/>
-                            <path class="ties" d="M560 322 a40 48 0 1 1 1 0"/>
-                        </g>
-
-                        <!-- planet -->
-                        <g clip-path="url(#globeClip)">
-                            <rect x="142" y="162" width="356" height="356" fill="url(#dots)"/>
-                            <g class="wire">
-                                <ellipse cx="320" cy="340" rx="178" ry="52"/>
-                                <ellipse cx="320" cy="340" rx="178" ry="118"/>
-                                <ellipse cx="320" cy="340" rx="60" ry="178"/>
-                                <ellipse cx="320" cy="340" rx="128" ry="178"/>
-                                <line x1="142" y1="340" x2="498" y2="340"/>
-                                <line x1="320" y1="162" x2="320" y2="518"/>
-                            </g>
-                            <!-- a few "parks" pinned on the surface -->
-                            <g class="pins">
-                                <circle cx="262" cy="282" r="4"/>
-                                <circle cx="372" cy="250" r="4"/>
-                                <circle cx="408" cy="372" r="4"/>
-                                <circle cx="246" cy="398" r="4"/>
-                                <circle cx="330" cy="455" r="4"/>
-                            </g>
-                            <rect x="142" y="162" width="356" height="356" fill="url(#shade)"/>
-                        </g>
-                        <circle class="globe-edge" cx="320" cy="340" r="178"/>
-
-                        <!-- the front half of the orbit, in front of the planet, with the train -->
-                        <g class="orbit orbit-front" transform="rotate(-22 320 340)">
-                            <path class="rail" d="M30 340 A290 112 0 0 0 610 340"/>
-                            <path class="ties" d="M30 340 A290 112 0 0 0 610 340"/>
-                            <g class="train">
-                                <rect class="car car-a" x="-14" y="-7" width="28" height="14" rx="4"/>
-                                <rect class="car car-b" x="-14" y="-7" width="28" height="14" rx="4"/>
-                                <rect class="car car-c" x="-14" y="-7" width="28" height="14" rx="4"/>
-                            </g>
-                        </g>
-
-                        <!-- data floating off the ride -->
-                        <g class="chips">
-                            <g class="chip" style="--d:0s">
-                                <line x1="262" y1="282" x2="150" y2="170"/>
-                                <rect x="48" y="150" width="104" height="30" rx="7"/>
-                                <text x="100" y="169">Visits · today</text>
-                            </g>
-                            <g class="chip" style="--d:-1.6s">
-                                <line x1="372" y1="250" x2="470" y2="126"/>
-                                <rect x="470" y="106" width="124" height="30" rx="7"/>
-                                <text x="532" y="125">Revenue · per park</text>
-                            </g>
-                            <g class="chip" style="--d:-3.1s">
-                                <line x1="408" y1="372" x2="520" y2="470"/>
-                                <rect x="520" y="454" width="76" height="30" rx="7"/>
-                                <text x="558" y="473">F&amp;B</text>
-                            </g>
-                            <g class="chip" style="--d:-2.3s">
-                                <line x1="246" y1="398" x2="130" y2="486"/>
-                                <rect x="44" y="470" width="92" height="30" rx="7"/>
-                                <text x="90" y="489">Retail</text>
-                            </g>
-                            <g class="chip" style="--d:-0.9s">
-                                <line x1="330" y1="455" x2="330" y2="566"/>
-                                <rect x="270" y="566" width="120" height="30" rx="7"/>
-                                <text x="330" y="585">Season passes</text>
-                            </g>
-                        </g>
-                    </svg>
+                <div class="screen">
+                    <div class="screen-bar"><span>Press</span><span class="key key-x">X</span><span class="key key-y">Y</span><span class="key key-z">Z</span><span>to start</span></div>
+                    <svg class="scene" viewBox="0 0 146 92" shape-rendering="crispEdges" role="img" aria-label="Pixel art: a player runs up a bar chart and dunks"><rect x="0" y="0" width="146" height="92" fill="#1F57E0"/><rect x="0" y="39" width="146" height="92" fill="#1B4FD3"/><rect x="0" y="57" width="146" height="92" fill="#2560EA"/><rect x="0" y="75" width="146" height="92" fill="#336EF2"/><rect x="65" y="22" width="1" height="1" fill="#7FA8FF" opacity="0.45"/><rect x="13" y="10" width="1" height="1" fill="#7FA8FF" opacity="0.45"/><rect x="95" y="30" width="1" height="1" fill="#7FA8FF" opacity="0.45"/><rect x="97" y="34" width="1" height="1" fill="#7FA8FF" opacity="0.45"/><rect x="63" y="0" width="1" height="1" fill="#7FA8FF" opacity="0.45"/><rect x="104" y="17" width="1" height="1" fill="#7FA8FF" opacity="0.45"/><rect x="99" y="10" width="1" height="1" fill="#7FA8FF" opacity="0.45"/><rect x="35" y="39" width="1" height="1" fill="#7FA8FF" opacity="0.8"/><rect x="32" y="8" width="1" height="1" fill="#7FA8FF" opacity="0.45"/><rect x="1" y="13" width="1" height="1" fill="#7FA8FF" opacity="0.45"/><rect x="42" y="10" width="1" height="1" fill="#7FA8FF" opacity="0.8"/><rect x="80" y="12" width="1" height="1" fill="#7FA8FF" opacity="0.45"/><rect x="46" y="44" width="1" height="1" fill="#7FA8FF" opacity="0.45"/><rect x="98" y="19" width="1" height="1" fill="#7FA8FF" opacity="0.45"/><rect x="92" y="26" width="1" height="1" fill="#7FA8FF" opacity="0.45"/><rect x="37" y="16" width="1" height="1" fill="#7FA8FF" opacity="0.45"/><rect x="84" y="19" width="1" height="1" fill="#7FA8FF" opacity="0.45"/><rect x="86" y="4" width="1" height="1" fill="#7FA8FF" opacity="0.8"/><rect x="90" y="19" width="1" height="1" fill="#7FA8FF" opacity="0.8"/><rect x="80" y="11" width="1" height="1" fill="#7FA8FF" opacity="0.8"/><rect x="45" y="3" width="1" height="1" fill="#7FA8FF" opacity="0.8"/><rect x="5" y="22" width="1" height="1" fill="#7FA8FF" opacity="0.8"/><rect x="4" y="35" width="1" height="1" fill="#7FA8FF" opacity="0.8"/><rect x="93" y="24" width="1" height="1" fill="#7FA8FF" opacity="0.45"/><rect x="46" y="39" width="1" height="1" fill="#7FA8FF" opacity="0.45"/><rect x="30" y="15" width="1" height="1" fill="#7FA8FF" opacity="0.8"/><rect x="88" y="32" width="1" height="1" fill="#7FA8FF" opacity="0.8"/><rect x="94" y="18" width="1" height="1" fill="#7FA8FF" opacity="0.45"/><rect x="110" y="5" width="1" height="1" fill="#7FA8FF" opacity="0.45"/><rect x="87" y="32" width="1" height="1" fill="#7FA8FF" opacity="0.8"/><rect x="37" y="21" width="1" height="1" fill="#7FA8FF" opacity="0.8"/><rect x="32" y="49" width="16" height="2" fill="#5588FF" opacity="0.75"/><rect x="35" y="47" width="9" height="2" fill="#5588FF" opacity="0.75"/><rect x="37" y="45" width="4" height="2" fill="#5588FF" opacity="0.75"/><rect x="73" y="42" width="16" height="2" fill="#5588FF" opacity="0.75"/><rect x="76" y="40" width="9" height="2" fill="#5588FF" opacity="0.75"/><rect x="78" y="38" width="4" height="2" fill="#5588FF" opacity="0.75"/><rect x="125" y="20" width="16" height="2" fill="#5588FF" opacity="0.75"/><rect x="128" y="18" width="9" height="2" fill="#5588FF" opacity="0.75"/><rect x="130" y="16" width="4" height="2" fill="#5588FF" opacity="0.75"/><rect x="5" y="81" width="12" height="14" fill="#9FC0FF"/><rect x="5" y="81" width="12" height="1" fill="#FFFFFF"/><rect x="15" y="82" width="2" height="14" fill="#7DA6F7"/><rect x="20" y="76" width="12" height="19" fill="#9FC0FF"/><rect x="20" y="76" width="12" height="1" fill="#FFFFFF"/><rect x="30" y="77" width="2" height="19" fill="#7DA6F7"/><rect x="35" y="79" width="12" height="16" fill="#9FC0FF"/><rect x="35" y="79" width="12" height="1" fill="#FFFFFF"/><rect x="45" y="80" width="2" height="16" fill="#7DA6F7"/><rect x="50" y="70" width="12" height="25" fill="#9FC0FF"/><rect x="50" y="70" width="12" height="1" fill="#FFFFFF"/><rect x="60" y="71" width="2" height="25" fill="#7DA6F7"/><rect x="65" y="73" width="12" height="22" fill="#9FC0FF"/><rect x="65" y="73" width="12" height="1" fill="#FFFFFF"/><rect x="75" y="74" width="2" height="22" fill="#7DA6F7"/><rect x="80" y="61" width="12" height="34" fill="#9FC0FF"/><rect x="80" y="61" width="12" height="1" fill="#FFFFFF"/><rect x="90" y="62" width="2" height="34" fill="#7DA6F7"/><rect x="0" y="89" width="146" height="8" fill="#14183A"/><rect x="0" y="89" width="146" height="1" fill="#FFC62B"/><g opacity="0.35"><rect x="24" y="62" width="1" height="1" fill="#DCE8FF"/><rect x="25" y="62" width="1" height="1" fill="#DCE8FF"/><rect x="26" y="62" width="1" height="1" fill="#DCE8FF"/><rect x="27" y="62" width="1" height="1" fill="#DCE8FF"/><rect x="23" y="63" width="1" height="1" fill="#DCE8FF"/><rect x="24" y="63" width="1" height="1" fill="#DCE8FF"/><rect x="25" y="63" width="1" height="1" fill="#DCE8FF"/><rect x="26" y="63" width="1" height="1" fill="#DCE8FF"/><rect x="27" y="63" width="1" height="1" fill="#DCE8FF"/><rect x="28" y="63" width="1" height="1" fill="#DCE8FF"/><rect x="23" y="64" width="1" height="1" fill="#DCE8FF"/><rect x="24" y="64" width="1" height="1" fill="#DCE8FF"/><rect x="25" y="64" width="1" height="1" fill="#DCE8FF"/><rect x="26" y="64" width="1" height="1" fill="#DCE8FF"/><rect x="27" y="64" width="1" height="1" fill="#DCE8FF"/><rect x="28" y="64" width="1" height="1" fill="#DCE8FF"/><rect x="23" y="65" width="1" height="1" fill="#DCE8FF"/><rect x="24" y="65" width="1" height="1" fill="#DCE8FF"/><rect x="25" y="65" width="1" height="1" fill="#DCE8FF"/><rect x="26" y="65" width="1" height="1" fill="#DCE8FF"/><rect x="27" y="65" width="1" height="1" fill="#DCE8FF"/><rect x="28" y="65" width="1" height="1" fill="#DCE8FF"/><rect x="24" y="66" width="1" height="1" fill="#DCE8FF"/><rect x="25" y="66" width="1" height="1" fill="#DCE8FF"/><rect x="26" y="66" width="1" height="1" fill="#DCE8FF"/><rect x="27" y="66" width="1" height="1" fill="#DCE8FF"/><rect x="23" y="67" width="1" height="1" fill="#DCE8FF"/><rect x="24" y="67" width="1" height="1" fill="#DCE8FF"/><rect x="25" y="67" width="1" height="1" fill="#DCE8FF"/><rect x="26" y="67" width="1" height="1" fill="#DCE8FF"/><rect x="27" y="67" width="1" height="1" fill="#DCE8FF"/><rect x="22" y="68" width="1" height="1" fill="#DCE8FF"/><rect x="23" y="68" width="1" height="1" fill="#DCE8FF"/><rect x="24" y="68" width="1" height="1" fill="#DCE8FF"/><rect x="25" y="68" width="1" height="1" fill="#DCE8FF"/><rect x="26" y="68" width="1" height="1" fill="#DCE8FF"/><rect x="27" y="68" width="1" height="1" fill="#DCE8FF"/><rect x="28" y="68" width="1" height="1" fill="#DCE8FF"/><rect x="30" y="68" width="1" height="1" fill="#DCE8FF"/><rect x="31" y="68" width="1" height="1" fill="#DCE8FF"/><rect x="22" y="69" width="1" height="1" fill="#DCE8FF"/><rect x="24" y="69" width="1" height="1" fill="#DCE8FF"/><rect x="25" y="69" width="1" height="1" fill="#DCE8FF"/><rect x="26" y="69" width="1" height="1" fill="#DCE8FF"/><rect x="27" y="69" width="1" height="1" fill="#DCE8FF"/><rect x="29" y="69" width="1" height="1" fill="#DCE8FF"/><rect x="30" y="69" width="1" height="1" fill="#DCE8FF"/><rect x="31" y="69" width="1" height="1" fill="#DCE8FF"/><rect x="24" y="70" width="1" height="1" fill="#DCE8FF"/><rect x="25" y="70" width="1" height="1" fill="#DCE8FF"/><rect x="26" y="70" width="1" height="1" fill="#DCE8FF"/><rect x="27" y="70" width="1" height="1" fill="#DCE8FF"/><rect x="24" y="71" width="1" height="1" fill="#DCE8FF"/><rect x="25" y="71" width="1" height="1" fill="#DCE8FF"/><rect x="26" y="71" width="1" height="1" fill="#DCE8FF"/><rect x="27" y="71" width="1" height="1" fill="#DCE8FF"/><rect x="28" y="71" width="1" height="1" fill="#DCE8FF"/><rect x="23" y="72" width="1" height="1" fill="#DCE8FF"/><rect x="24" y="72" width="1" height="1" fill="#DCE8FF"/><rect x="25" y="72" width="1" height="1" fill="#DCE8FF"/><rect x="27" y="72" width="1" height="1" fill="#DCE8FF"/><rect x="28" y="72" width="1" height="1" fill="#DCE8FF"/><rect x="23" y="73" width="1" height="1" fill="#DCE8FF"/><rect x="24" y="73" width="1" height="1" fill="#DCE8FF"/><rect x="28" y="73" width="1" height="1" fill="#DCE8FF"/><rect x="29" y="73" width="1" height="1" fill="#DCE8FF"/><rect x="22" y="74" width="1" height="1" fill="#DCE8FF"/><rect x="23" y="74" width="1" height="1" fill="#DCE8FF"/><rect x="29" y="74" width="1" height="1" fill="#DCE8FF"/><rect x="22" y="75" width="1" height="1" fill="#DCE8FF"/><rect x="23" y="75" width="1" height="1" fill="#DCE8FF"/><rect x="29" y="75" width="1" height="1" fill="#DCE8FF"/><rect x="30" y="75" width="1" height="1" fill="#DCE8FF"/></g><g opacity="0.55"><rect x="54" y="56" width="1" height="1" fill="#DCE8FF"/><rect x="55" y="56" width="1" height="1" fill="#DCE8FF"/><rect x="56" y="56" width="1" height="1" fill="#DCE8FF"/><rect x="57" y="56" width="1" height="1" fill="#DCE8FF"/><rect x="53" y="57" width="1" height="1" fill="#DCE8FF"/><rect x="54" y="57" width="1" height="1" fill="#DCE8FF"/><rect x="55" y="57" width="1" height="1" fill="#DCE8FF"/><rect x="56" y="57" width="1" height="1" fill="#DCE8FF"/><rect x="57" y="57" width="1" height="1" fill="#DCE8FF"/><rect x="58" y="57" width="1" height="1" fill="#DCE8FF"/><rect x="53" y="58" width="1" height="1" fill="#DCE8FF"/><rect x="54" y="58" width="1" height="1" fill="#DCE8FF"/><rect x="55" y="58" width="1" height="1" fill="#DCE8FF"/><rect x="56" y="58" width="1" height="1" fill="#DCE8FF"/><rect x="57" y="58" width="1" height="1" fill="#DCE8FF"/><rect x="58" y="58" width="1" height="1" fill="#DCE8FF"/><rect x="53" y="59" width="1" height="1" fill="#DCE8FF"/><rect x="54" y="59" width="1" height="1" fill="#DCE8FF"/><rect x="55" y="59" width="1" height="1" fill="#DCE8FF"/><rect x="56" y="59" width="1" height="1" fill="#DCE8FF"/><rect x="57" y="59" width="1" height="1" fill="#DCE8FF"/><rect x="58" y="59" width="1" height="1" fill="#DCE8FF"/><rect x="54" y="60" width="1" height="1" fill="#DCE8FF"/><rect x="55" y="60" width="1" height="1" fill="#DCE8FF"/><rect x="56" y="60" width="1" height="1" fill="#DCE8FF"/><rect x="57" y="60" width="1" height="1" fill="#DCE8FF"/><rect x="53" y="61" width="1" height="1" fill="#DCE8FF"/><rect x="54" y="61" width="1" height="1" fill="#DCE8FF"/><rect x="55" y="61" width="1" height="1" fill="#DCE8FF"/><rect x="56" y="61" width="1" height="1" fill="#DCE8FF"/><rect x="57" y="61" width="1" height="1" fill="#DCE8FF"/><rect x="52" y="62" width="1" height="1" fill="#DCE8FF"/><rect x="53" y="62" width="1" height="1" fill="#DCE8FF"/><rect x="54" y="62" width="1" height="1" fill="#DCE8FF"/><rect x="55" y="62" width="1" height="1" fill="#DCE8FF"/><rect x="56" y="62" width="1" height="1" fill="#DCE8FF"/><rect x="57" y="62" width="1" height="1" fill="#DCE8FF"/><rect x="58" y="62" width="1" height="1" fill="#DCE8FF"/><rect x="60" y="62" width="1" height="1" fill="#DCE8FF"/><rect x="61" y="62" width="1" height="1" fill="#DCE8FF"/><rect x="52" y="63" width="1" height="1" fill="#DCE8FF"/><rect x="54" y="63" width="1" height="1" fill="#DCE8FF"/><rect x="55" y="63" width="1" height="1" fill="#DCE8FF"/><rect x="56" y="63" width="1" height="1" fill="#DCE8FF"/><rect x="57" y="63" width="1" height="1" fill="#DCE8FF"/><rect x="59" y="63" width="1" height="1" fill="#DCE8FF"/><rect x="60" y="63" width="1" height="1" fill="#DCE8FF"/><rect x="61" y="63" width="1" height="1" fill="#DCE8FF"/><rect x="54" y="64" width="1" height="1" fill="#DCE8FF"/><rect x="55" y="64" width="1" height="1" fill="#DCE8FF"/><rect x="56" y="64" width="1" height="1" fill="#DCE8FF"/><rect x="57" y="64" width="1" height="1" fill="#DCE8FF"/><rect x="54" y="65" width="1" height="1" fill="#DCE8FF"/><rect x="55" y="65" width="1" height="1" fill="#DCE8FF"/><rect x="56" y="65" width="1" height="1" fill="#DCE8FF"/><rect x="57" y="65" width="1" height="1" fill="#DCE8FF"/><rect x="58" y="65" width="1" height="1" fill="#DCE8FF"/><rect x="53" y="66" width="1" height="1" fill="#DCE8FF"/><rect x="54" y="66" width="1" height="1" fill="#DCE8FF"/><rect x="55" y="66" width="1" height="1" fill="#DCE8FF"/><rect x="57" y="66" width="1" height="1" fill="#DCE8FF"/><rect x="58" y="66" width="1" height="1" fill="#DCE8FF"/><rect x="53" y="67" width="1" height="1" fill="#DCE8FF"/><rect x="54" y="67" width="1" height="1" fill="#DCE8FF"/><rect x="58" y="67" width="1" height="1" fill="#DCE8FF"/><rect x="59" y="67" width="1" height="1" fill="#DCE8FF"/><rect x="52" y="68" width="1" height="1" fill="#DCE8FF"/><rect x="53" y="68" width="1" height="1" fill="#DCE8FF"/><rect x="59" y="68" width="1" height="1" fill="#DCE8FF"/><rect x="52" y="69" width="1" height="1" fill="#DCE8FF"/><rect x="53" y="69" width="1" height="1" fill="#DCE8FF"/><rect x="59" y="69" width="1" height="1" fill="#DCE8FF"/><rect x="60" y="69" width="1" height="1" fill="#DCE8FF"/></g><g opacity="0.85"><rect x="91" y="30" width="1" height="1" fill="#E9F0FF"/><rect x="92" y="30" width="1" height="1" fill="#E9F0FF"/><rect x="93" y="30" width="1" height="1" fill="#E9F0FF"/><rect x="94" y="30" width="1" height="1" fill="#E9F0FF"/><rect x="97" y="30" width="1" height="1" fill="#E9F0FF"/><rect x="99" y="30" width="1" height="1" fill="#E9F0FF"/><rect x="100" y="30" width="1" height="1" fill="#E9F0FF"/><rect x="90" y="31" width="1" height="1" fill="#E9F0FF"/><rect x="91" y="31" width="1" height="1" fill="#E9F0FF"/><rect x="92" y="31" width="1" height="1" fill="#E9F0FF"/><rect x="93" y="31" width="1" height="1" fill="#E9F0FF"/><rect x="94" y="31" width="1" height="1" fill="#E9F0FF"/><rect x="95" y="31" width="1" height="1" fill="#E9F0FF"/><rect x="97" y="31" width="1" height="1" fill="#E9F0FF"/><rect x="98" y="31" width="1" height="1" fill="#E9F0FF"/><rect x="99" y="31" width="1" height="1" fill="#E9F0FF"/><rect x="100" y="31" width="1" height="1" fill="#E9F0FF"/><rect x="90" y="32" width="1" height="1" fill="#E9F0FF"/><rect x="91" y="32" width="1" height="1" fill="#E9F0FF"/><rect x="92" y="32" width="1" height="1" fill="#E9F0FF"/><rect x="93" y="32" width="1" height="1" fill="#E9F0FF"/><rect x="94" y="32" width="1" height="1" fill="#E9F0FF"/><rect x="95" y="32" width="1" height="1" fill="#E9F0FF"/><rect x="97" y="32" width="1" height="1" fill="#E9F0FF"/><rect x="90" y="33" width="1" height="1" fill="#E9F0FF"/><rect x="91" y="33" width="1" height="1" fill="#E9F0FF"/><rect x="92" y="33" width="1" height="1" fill="#E9F0FF"/><rect x="93" y="33" width="1" height="1" fill="#E9F0FF"/><rect x="94" y="33" width="1" height="1" fill="#E9F0FF"/><rect x="95" y="33" width="1" height="1" fill="#E9F0FF"/><rect x="97" y="33" width="1" height="1" fill="#E9F0FF"/><rect x="91" y="34" width="1" height="1" fill="#E9F0FF"/><rect x="92" y="34" width="1" height="1" fill="#E9F0FF"/><rect x="93" y="34" width="1" height="1" fill="#E9F0FF"/><rect x="94" y="34" width="1" height="1" fill="#E9F0FF"/><rect x="96" y="34" width="1" height="1" fill="#E9F0FF"/><rect x="97" y="34" width="1" height="1" fill="#E9F0FF"/><rect x="89" y="35" width="1" height="1" fill="#E9F0FF"/><rect x="90" y="35" width="1" height="1" fill="#E9F0FF"/><rect x="91" y="35" width="1" height="1" fill="#E9F0FF"/><rect x="92" y="35" width="1" height="1" fill="#E9F0FF"/><rect x="93" y="35" width="1" height="1" fill="#E9F0FF"/><rect x="94" y="35" width="1" height="1" fill="#E9F0FF"/><rect x="95" y="35" width="1" height="1" fill="#E9F0FF"/><rect x="96" y="35" width="1" height="1" fill="#E9F0FF"/><rect x="88" y="36" width="1" height="1" fill="#E9F0FF"/><rect x="89" y="36" width="1" height="1" fill="#E9F0FF"/><rect x="90" y="36" width="1" height="1" fill="#E9F0FF"/><rect x="91" y="36" width="1" height="1" fill="#E9F0FF"/><rect x="92" y="36" width="1" height="1" fill="#E9F0FF"/><rect x="93" y="36" width="1" height="1" fill="#E9F0FF"/><rect x="94" y="36" width="1" height="1" fill="#E9F0FF"/><rect x="88" y="37" width="1" height="1" fill="#E9F0FF"/><rect x="90" y="37" width="1" height="1" fill="#E9F0FF"/><rect x="91" y="37" width="1" height="1" fill="#E9F0FF"/><rect x="92" y="37" width="1" height="1" fill="#E9F0FF"/><rect x="93" y="37" width="1" height="1" fill="#E9F0FF"/><rect x="94" y="37" width="1" height="1" fill="#E9F0FF"/><rect x="90" y="38" width="1" height="1" fill="#E9F0FF"/><rect x="91" y="38" width="1" height="1" fill="#E9F0FF"/><rect x="92" y="38" width="1" height="1" fill="#E9F0FF"/><rect x="93" y="38" width="1" height="1" fill="#E9F0FF"/><rect x="94" y="38" width="1" height="1" fill="#E9F0FF"/><rect x="90" y="39" width="1" height="1" fill="#E9F0FF"/><rect x="91" y="39" width="1" height="1" fill="#E9F0FF"/><rect x="92" y="39" width="1" height="1" fill="#E9F0FF"/><rect x="93" y="39" width="1" height="1" fill="#E9F0FF"/><rect x="94" y="39" width="1" height="1" fill="#E9F0FF"/><rect x="95" y="39" width="1" height="1" fill="#E9F0FF"/><rect x="89" y="40" width="1" height="1" fill="#E9F0FF"/><rect x="90" y="40" width="1" height="1" fill="#E9F0FF"/><rect x="91" y="40" width="1" height="1" fill="#E9F0FF"/><rect x="93" y="40" width="1" height="1" fill="#E9F0FF"/><rect x="94" y="40" width="1" height="1" fill="#E9F0FF"/><rect x="95" y="40" width="1" height="1" fill="#E9F0FF"/><rect x="96" y="40" width="1" height="1" fill="#E9F0FF"/><rect x="89" y="41" width="1" height="1" fill="#E9F0FF"/><rect x="90" y="41" width="1" height="1" fill="#E9F0FF"/><rect x="95" y="41" width="1" height="1" fill="#E9F0FF"/><rect x="96" y="41" width="1" height="1" fill="#E9F0FF"/><rect x="88" y="42" width="1" height="1" fill="#E9F0FF"/><rect x="89" y="42" width="1" height="1" fill="#E9F0FF"/><rect x="95" y="42" width="1" height="1" fill="#E9F0FF"/><rect x="96" y="42" width="1" height="1" fill="#E9F0FF"/><rect x="88" y="43" width="1" height="1" fill="#E9F0FF"/><rect x="89" y="43" width="1" height="1" fill="#E9F0FF"/></g><rect x="134" y="20" width="3" height="2" fill="#B9CDFB"/><rect x="136" y="20" width="2" height="69" fill="#DCE8FF"/><rect x="132" y="13" width="2" height="14" fill="#FFFFFF"/><rect x="132" y="19" width="1" height="4" fill="#E5322D"/><rect x="125" y="22" width="1" height="1" fill="#FFFFFF"/><rect x="127" y="22" width="1" height="1" fill="#FFFFFF"/><rect x="129" y="22" width="1" height="1" fill="#FFFFFF"/><rect x="131" y="22" width="1" height="1" fill="#FFFFFF"/><rect x="126" y="23" width="1" height="1" fill="#FFFFFF"/><rect x="128" y="23" width="1" height="1" fill="#FFFFFF"/><rect x="130" y="23" width="1" height="1" fill="#FFFFFF"/><rect x="127" y="24" width="1" height="1" fill="#FFFFFF"/><rect x="129" y="24" width="1" height="1" fill="#FFFFFF"/><rect x="127" y="25" width="1" height="1" fill="#FFFFFF"/><rect x="129" y="25" width="1" height="1" fill="#FFFFFF"/><rect x="124" y="21" width="8" height="1" fill="#E5322D"/><g opacity="1"><rect x="123" y="16" width="1" height="1" fill="#F2A33A"/><rect x="124" y="16" width="1" height="1" fill="#F2A33A"/><rect x="125" y="16" width="1" height="1" fill="#F2A33A"/><rect x="123" y="17" width="1" height="1" fill="#F2A33A"/><rect x="124" y="17" width="1" height="1" fill="#F2A33A"/><rect x="125" y="17" width="1" height="1" fill="#F2A33A"/><rect x="115" y="18" width="1" height="1" fill="#1C1A26"/><rect x="116" y="18" width="1" height="1" fill="#1C1A26"/><rect x="117" y="18" width="1" height="1" fill="#1C1A26"/><rect x="118" y="18" width="1" height="1" fill="#1C1A26"/><rect x="122" y="18" width="1" height="1" fill="#D09A68"/><rect x="123" y="18" width="1" height="1" fill="#F2A33A"/><rect x="124" y="18" width="1" height="1" fill="#F2A33A"/><rect x="125" y="18" width="1" height="1" fill="#F2A33A"/><rect x="114" y="19" width="1" height="1" fill="#1C1A26"/><rect x="115" y="19" width="1" height="1" fill="#1C1A26"/><rect x="116" y="19" width="1" height="1" fill="#1C1A26"/><rect x="117" y="19" width="1" height="1" fill="#1C1A26"/><rect x="118" y="19" width="1" height="1" fill="#1C1A26"/><rect x="119" y="19" width="1" height="1" fill="#1C1A26"/><rect x="122" y="19" width="1" height="1" fill="#D09A68"/><rect x="123" y="19" width="1" height="1" fill="#D09A68"/><rect x="114" y="20" width="1" height="1" fill="#1C1A26"/><rect x="115" y="20" width="1" height="1" fill="#1C1A26"/><rect x="116" y="20" width="1" height="1" fill="#D09A68"/><rect x="117" y="20" width="1" height="1" fill="#D09A68"/><rect x="118" y="20" width="1" height="1" fill="#1C1A26"/><rect x="119" y="20" width="1" height="1" fill="#D09A68"/><rect x="121" y="20" width="1" height="1" fill="#D09A68"/><rect x="122" y="20" width="1" height="1" fill="#D09A68"/><rect x="114" y="21" width="1" height="1" fill="#1C1A26"/><rect x="115" y="21" width="1" height="1" fill="#D09A68"/><rect x="116" y="21" width="1" height="1" fill="#D09A68"/><rect x="117" y="21" width="1" height="1" fill="#D09A68"/><rect x="118" y="21" width="1" height="1" fill="#D09A68"/><rect x="119" y="21" width="1" height="1" fill="#D09A68"/><rect x="121" y="21" width="1" height="1" fill="#D09A68"/><rect x="115" y="22" width="1" height="1" fill="#D09A68"/><rect x="116" y="22" width="1" height="1" fill="#D09A68"/><rect x="117" y="22" width="1" height="1" fill="#D09A68"/><rect x="118" y="22" width="1" height="1" fill="#D09A68"/><rect x="120" y="22" width="1" height="1" fill="#D09A68"/><rect x="121" y="22" width="1" height="1" fill="#D09A68"/><rect x="114" y="23" width="1" height="1" fill="#E5322D"/><rect x="115" y="23" width="1" height="1" fill="#E5322D"/><rect x="116" y="23" width="1" height="1" fill="#E5322D"/><rect x="117" y="23" width="1" height="1" fill="#E5322D"/><rect x="118" y="23" width="1" height="1" fill="#E5322D"/><rect x="119" y="23" width="1" height="1" fill="#E5322D"/><rect x="120" y="23" width="1" height="1" fill="#D09A68"/><rect x="113" y="24" width="1" height="1" fill="#D09A68"/><rect x="114" y="24" width="1" height="1" fill="#E5322D"/><rect x="115" y="24" width="1" height="1" fill="#E5322D"/><rect x="116" y="24" width="1" height="1" fill="#E5322D"/><rect x="117" y="24" width="1" height="1" fill="#E5322D"/><rect x="118" y="24" width="1" height="1" fill="#E5322D"/><rect x="119" y="24" width="1" height="1" fill="#E5322D"/><rect x="113" y="25" width="1" height="1" fill="#D09A68"/><rect x="115" y="25" width="1" height="1" fill="#E5322D"/><rect x="116" y="25" width="1" height="1" fill="#E5322D"/><rect x="117" y="25" width="1" height="1" fill="#E5322D"/><rect x="118" y="25" width="1" height="1" fill="#E5322D"/><rect x="119" y="25" width="1" height="1" fill="#E5322D"/><rect x="115" y="26" width="1" height="1" fill="#E5322D"/><rect x="116" y="26" width="1" height="1" fill="#E5322D"/><rect x="117" y="26" width="1" height="1" fill="#E5322D"/><rect x="118" y="26" width="1" height="1" fill="#E5322D"/><rect x="115" y="27" width="1" height="1" fill="#FFFFFF"/><rect x="116" y="27" width="1" height="1" fill="#FFFFFF"/><rect x="117" y="27" width="1" height="1" fill="#FFFFFF"/><rect x="118" y="27" width="1" height="1" fill="#FFFFFF"/><rect x="119" y="27" width="1" height="1" fill="#FFFFFF"/><rect x="120" y="27" width="1" height="1" fill="#FFFFFF"/><rect x="114" y="28" width="1" height="1" fill="#FFFFFF"/><rect x="115" y="28" width="1" height="1" fill="#FFFFFF"/><rect x="116" y="28" width="1" height="1" fill="#FFFFFF"/><rect x="119" y="28" width="1" height="1" fill="#FFFFFF"/><rect x="120" y="28" width="1" height="1" fill="#FFFFFF"/><rect x="121" y="28" width="1" height="1" fill="#D09A68"/><rect x="122" y="28" width="1" height="1" fill="#D09A68"/><rect x="113" y="29" width="1" height="1" fill="#D09A68"/><rect x="114" y="29" width="1" height="1" fill="#D09A68"/><rect x="122" y="29" width="1" height="1" fill="#D09A68"/><rect x="123" y="29" width="1" height="1" fill="#1C1A26"/><rect x="113" y="30" width="1" height="1" fill="#1C1A26"/><rect x="114" y="30" width="1" height="1" fill="#1C1A26"/><rect x="123" y="30" width="1" height="1" fill="#1C1A26"/></g><rect x="103" y="26" width="2" height="2" fill="#FFC62B"/><rect x="103" y="26" width="1" height="1" fill="#FFF0B8"/><rect x="105" y="22" width="2" height="2" fill="#FFC62B"/><rect x="105" y="22" width="1" height="1" fill="#FFF0B8"/><rect x="107" y="20" width="2" height="2" fill="#FFC62B"/><rect x="107" y="20" width="1" height="1" fill="#FFF0B8"/><rect x="109" y="19" width="2" height="2" fill="#FFC62B"/><rect x="109" y="19" width="1" height="1" fill="#FFF0B8"/></svg>
                 </div>
+            </div>
+        </section>
+
+        <!-- ============ Clients ============ -->
+        <section class="clients" aria-label="Clients">
+            <div class="wrap">
+                <p class="hud hud-center">Teams I've built data for</p>
+                <ul class="logo-row"><li><img src="logos/givaudan.svg" alt="Givaudan" loading="lazy"></li><li><img src="logos/looping.png" alt="Looping Experiences" loading="lazy"></li><li><img src="logos/dohe.png" alt="Dohe Global" loading="lazy"></li><li class="logo-mono"><img src="logos/tfc.svg" alt="" loading="lazy"><span>The Forecasting Company</span></li><li><img src="logos/mooncard.svg" alt="Mooncard" loading="lazy"></li></ul>
             </div>
         </section>
 
@@ -153,140 +75,125 @@
         <section id="problem" class="section">
             <div class="wrap">
                 <div class="sec-head">
-                    <p class="kicker">The problem</p>
-                    <h2>Before the gates open, the numbers are already arguing.</h2>
+                    <p class="hud">The problem</p>
+                    <h2>Before the chain works, the numbers argue.</h2>
                 </div>
-                <div class="stubs">
-                    <article class="stub">
-                        <span class="stub-tab">Admit one</span>
-                        <div class="stub-body">
-                            <h3>Every site runs a different POS.</h3>
-                            <p>Ticketing from one vendor, F&amp;B from another, retail from a third. Multiply by each park. Nothing exports the same way twice.</p>
-                        </div>
-                    </article>
-                    <article class="stub">
-                        <span class="stub-tab">Admit one</span>
-                        <div class="stub-body">
-                            <h3>Numbers don't match between sites.</h3>
-                            <p>Is a season pass a ticket or a subscription? Does a combo meal count once or twice? Each site answers differently, so the group total is always in dispute.</p>
-                        </div>
-                    </article>
-                    <article class="stub">
-                        <span class="stub-tab">Admit one</span>
-                        <div class="stub-body">
-                            <h3>Each new site means weeks of rework.</h3>
-                            <p>An acquisition or a new park lands, and someone rebuilds the reporting by hand. Again. The model never gets more robust, just bigger.</p>
-                        </div>
-                    </article>
+                <div class="cards">
+                    <article class="card"><span class="key key-x">X</span><h3>Every tool keeps its own numbers.</h3><p>CRM, billing, product, point of sale. Each exports differently, and nothing joins cleanly.</p></article>
+                    <article class="card"><span class="key key-y">Y</span><h3>Nobody trusts the dashboard.</h3><p>Two teams, two totals, and a meeting spent arguing about which one is right.</p></article>
+                    <article class="card"><span class="key key-z">Z</span><h3>Every new source means rework.</h3><p>A new country, site or tool arrives and someone rebuilds the pipeline by hand. Again.</p></article>
                 </div>
             </div>
         </section>
 
-        <!-- ============ The ride ============ -->
-        <section id="ride" class="section section-paper">
+        <!-- ============ The chain ============ -->
+        <section id="chain" class="section section-blue">
             <div class="wrap">
                 <div class="sec-head">
-                    <p class="kicker">What I do</p>
-                    <h2>Three stops, each with a fixed scope.</h2>
+                    <p class="hud hud-light">The whole chain</p>
+                    <h2>Four levels. One engineer who has cleared them all.</h2>
+                    <p class="lead">Most teams hire one person for pipelines, another for the warehouse, a third for BI. I do the whole chain, so nothing gets lost between the levels.</p>
                 </div>
-                <ol class="stops">
-                    <li class="stop">
-                        <span class="stop-marker"></span>
-                        <p class="stop-when">First stop · two weeks · fixed price</p>
-                        <h3>Data Diagnostic</h3>
-                        <p>I map every source across your sites, find where the numbers break, and design the target model. You get a written report and a quoted scope for the build, whether you do it with me or not.</p>
-                        <ul>
-                            <li>Inventory of POS, ticketing, F&amp;B and retail sources per site</li>
-                            <li>Reconciliation of current reports against raw data</li>
-                            <li>Target model design and build estimate</li>
-                        </ul>
+                <ol class="levels">
+                    <li class="level">
+                        <p class="level-tag">Level one</p>
+                        <h3>Ingest</h3>
+                        <p>Every source pulled on a schedule: APIs, databases, files, scrapers. Orchestrated, logged and re-runnable.</p>
+                        <ul class="chips"><li>Airflow</li><li>Kestra</li><li>Python</li><li>SQL</li></ul>
                     </li>
-                    <li class="stop">
-                        <span class="stop-marker"></span>
-                        <p class="stop-when">Second stop · about two months</p>
-                        <h3>Unified Model build</h3>
-                        <p>One model that turns every POS feed into daily revenue and visits per site, with the same product classification everywhere. Tested, documented, and owned by you.</p>
-                        <ul>
-                            <li>Per-POS cleaning and normalisation</li>
-                            <li>Shared product classification across sites</li>
-                            <li>Daily revenue &amp; visits per site, with automated tests</li>
-                            <li>Runs on Snowflake, Azure, or BigQuery</li>
-                        </ul>
+                    <li class="level">
+                        <p class="level-tag">Level two</p>
+                        <h3>Store</h3>
+                        <p>A warehouse designed for speed and cost, with clean environments, access rules and a migration path you can follow.</p>
+                        <ul class="chips"><li class="chip-star">Snowflake</li><li>BigQuery</li><li>Azure</li></ul>
                     </li>
-                    <li class="stop">
-                        <span class="stop-marker"></span>
-                        <p class="stop-when">Last stop · monthly</p>
-                        <h3>Ongoing data lead</h3>
-                        <p>I stay on as your data lead. New sites get mapped in, new reports get built, and forecasting gets added once the base is solid.</p>
-                        <ul>
-                            <li>Onboarding of new sites and new POS systems</li>
-                            <li>New reports and dashboards as the business asks</li>
-                            <li>Attendance and revenue forecasting</li>
-                        </ul>
+                    <li class="level level-boss">
+                        <p class="level-tag">Level three · the core</p>
+                        <h3>Model</h3>
+                        <p>dbt in production for years: Kimball, Data Vault or data products, a test on every model, documentation and a semantic layer people can actually read.</p>
+                        <ul class="chips"><li class="chip-star">dbt</li><li>Data Vault</li><li>Kimball</li><li>CI/CD</li></ul>
+                    </li>
+                    <li class="level">
+                        <p class="level-tag">Level four</p>
+                        <h3>Use</h3>
+                        <p>Dashboards your teams open every morning, and LLMs that automate the analysis on top of a model they can trust.</p>
+                        <ul class="chips"><li>Power BI</li><li>Looker Studio</li><li>Tableau</li><li>Domo</li><li>LLMs</li></ul>
                     </li>
                 </ol>
             </div>
         </section>
 
-        <!-- ============ Systems ============ -->
-        <section id="systems" class="section">
-            <div class="wrap split">
-                <div class="sec-head sec-head-split">
-                    <p class="kicker">Systems I work with</p>
-                    <h2>Runs on what you already have.</h2>
-                    <p class="lead">I build on the warehouse and BI tools you already pay for, and plug into whatever your sites run at the till.</p>
+        <!-- ============ Work ============ -->
+        <section id="work" class="section">
+            <div class="wrap">
+                <div class="sec-head">
+                    <p class="hud">Selected work</p>
+                    <h2>Real platforms, still running.</h2>
                 </div>
-                <div class="systems">
-                    <div class="systems-group">
-                        <h3>Data platform &amp; BI</h3>
-                        <ul class="tags">
-                            <li>Snowflake</li><li>Azure</li><li>BigQuery</li><li>dbt</li><li>Domo</li><li>Power BI</li>
-                        </ul>
-                    </div>
-                    <div class="systems-group">
-                        <h3>Ticketing &amp; POS</h3>
-                        <ul class="tags">
-                            <li>Online ticketing</li><li>Gate &amp; admission</li><li>F&amp;B point of sale</li><li>Retail point of sale</li><li>Season pass &amp; membership</li><li>Manual &amp; legacy exports</li>
-                        </ul>
-                        <p class="note">Several ticketing and POS vendors are already mapped. If yours isn't one of them yet, mapping it is part of the Diagnostic.</p>
-                    </div>
+                <div class="cases">
+                    <article class="case"><p class="case-client">Givaudan</p><h3>Moved the data platform to Snowflake.</h3><p>Snowflake for storage, Airflow for orchestration and Python pipelines for supplier data, feeding trend analysis for international consumer-goods clients.</p></article>
+                    <article class="case"><p class="case-client">Looping Experiences</p><h3>Unified more than ten sources into one platform.</h3><p>Ticketing, food, retail and season passes from every park, cleaned per source and modelled in dbt on Snowflake into one picture of revenue and visits.</p></article>
+                    <article class="case"><p class="case-client">Dohe Global</p><h3>Turned coaching reports into progress metrics.</h3><p>Clear definitions of what progress means, LLM prompts that read the reports, and a dashboard the accelerator team uses with its founders.</p></article>
                 </div>
             </div>
         </section>
 
-        <!-- ============ Proof (quiet) ============ -->
-        <section class="section section-ink">
+        <!-- ============ How ============ -->
+        <section id="how" class="section section-paper">
             <div class="wrap">
-                <p class="kicker">Built on real parks</p>
-                <p class="quote">I've done this for operators who run several parks across borders, each with its own tills and its own idea of what a ticket is. Names stay off the site. Ask me on the call.</p>
+                <div class="sec-head">
+                    <p class="hud">How we work</p>
+                    <h2>Three stages. Fixed scope.</h2>
+                </div>
+                <ol class="stages">
+                    <li><p class="level-tag">Stage one · two weeks · fixed price</p><h3>Diagnostic</h3><p>I map every source, find where the numbers break and design the target platform. You get a written report and a quoted plan, whether you build it with me or not.</p></li>
+                    <li><p class="level-tag">Stage two · about two months</p><h3>Build</h3><p>Ingestion, warehouse, dbt models with tests and the first dashboards, documented and handed over to your team as we go.</p></li>
+                    <li><p class="level-tag">Stage three · monthly</p><h3>Run</h3><p>I stay on as your data lead: new sources mapped in, new reports built, forecasting and AI added once the base is solid.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ Reviews ============ -->
+        <section id="reviews" class="section">
+            <div class="wrap reviews">
+                <div class="score">
+                    <p class="hud">Client reviews on Malt</p>
+                    <p class="score-num">4.7<span>/5</span></p>
+                    <p class="stars" aria-label="4.7 out of 5 stars">★★★★★</p>
+                    <p class="score-sub">Quality, deadlines and communication all rated 4.7.</p>
+                </div>
+                <div class="review-list">
+                    <article class="review"><p class="review-who">Jean</p><p class="review-co">Givaudan Digital Factory</p></article>
+                    <article class="review"><p class="review-who">Luca</p><p class="review-co">Behind the app</p></article>
+                    <a class="btn btn-ink" href="https://www.malt.fr/profile/majdirabia1" target="_blank" rel="noopener">Read the reviews on Malt</a>
+                </div>
             </div>
         </section>
 
         <!-- ============ About ============ -->
-        <section id="about" class="section">
+        <section id="about" class="section section-paper">
             <div class="wrap about">
-                <div class="about-photo" role="img" aria-label="Photo of Majdi Rabia">
-                    <span>MR</span>
-                </div>
+                <div class="about-photo" role="img" aria-label="Photo of Majdi Rabia"><span>MR</span></div>
                 <div class="about-text">
-                    <p class="kicker">About</p>
+                    <p class="hud">Player one</p>
                     <h2>Majdi Rabia</h2>
                     <p class="about-pull">I grew up in the ghetto of Paris. Today I teach at HEC.</p>
-                    <p>The road in between went through statistics in Singapore, engineering at ENSTA Paris, and a company of my own, Fairphonic. I've built things that failed and things that worked. Both taught me more than any title.</p>
-                    <p>As Lead Analytics Engineer at lemlist, I built the data foundations of a company growing faster than its numbers could keep up. That's where I learned the hard part is never the dashboard. It's getting everyone to trust the same number.</p>
-                    <p>Now I teach AI and entrepreneurship at HEC Paris and ENSTA, and I bring that same discipline to operators who run many sites and want one picture of all of them.</p>
-                    <p>Data isn't my passion. Solving problems is. I lead every engagement, start to finish.</p>
+                    <p>The road in between went through statistics in Singapore, engineering at ENSTA Paris, and Fairphonic, the music-tech company I founded and ran as CTO.</p>
+                    <p>For more than ten years I've built data platforms, at fast-growing scale-ups and at international groups. The hard part is never the dashboard. It's getting everyone to trust the same number.</p>
+                    <p>I teach AI and entrepreneurship at HEC Paris and ENSTA, and I work in English, French and Arabic with teams anywhere.</p>
+                    <p class="about-last">I lead every engagement, start to finish.</p>
                 </div>
             </div>
         </section>
 
         <!-- ============ CTA ============ -->
-        <section id="contact" class="section section-paper cta">
+        <section id="contact" class="section section-blue cta">
             <div class="wrap">
-                <h2>Start with a short call.</h2>
-                <p class="lead">Tell me how many sites you run and what you use at the till. I'll tell you straight whether a unified model makes sense, and what the Diagnostic would cover.</p>
+                <p class="hud hud-light">Ready, player two?</p>
+                <h2>Press start.</h2>
+                <p class="lead">Tell me what your data looks like today. I'll tell you straight what I'd build first, and what the Diagnostic would cover.</p>
                 <div class="cta-actions">
-                    <a href="mailto:contact@xyzdata.co?subject=Call%20about%20our%20sites" class="btn btn-accent btn-lg">Book a short call</a>
+                    <a href="mailto:contact@xyzdata.co?subject=Short%20call%20about%20our%20data" class="btn btn-yellow btn-lg">Book a short call</a>
                     <a href="mailto:contact@xyzdata.co" class="cta-email">contact@xyzdata.co</a>
                 </div>
             </div>
@@ -297,7 +204,7 @@
     <footer class="footer">
         <div class="wrap footer-row">
             <img src="xyzdata-logo.svg" alt="xyzdata" width="136" height="38" class="footer-logo">
-            <p>Data for multi-site attractions operators · Paris</p>
+            <p>Data engineering · dbt · Snowflake · Paris</p>
             <p>&copy; XYZ Data</p>
         </div>
     </footer>
