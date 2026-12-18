@@ -18,17 +18,21 @@ from the `main` branch (CNAME `xyzdata.co`).
 ## Files
 
 - `index.html` — the whole page, in section order:
-  header · hero (headline + playable pixel-art "screen", see game.js) · client
+  header · hero (headline + playable "screen" with its X/Y/Z pad, see game.js) · client
   logos · problem (X/Y/Z cards) · the chain (four levels;
   dbt level is the highlighted "core") · selected work · how we work (three
   stages) · Malt reviews · about · CTA ("Press start") · footer
-- `game.js` — "pipeline rush", the hero game. Data blocks slide toward the
-  player; press the matching button in the hit zone: X ingests (blue: API, CSV,
-  LOG), Y tests (yellow: NULL, DUP, TYPO), Z models (red: JOIN, SUM, DIM).
-  Sixteen fixes fill the trust meter and light the four bars (Ingest, Store,
-  Model, Use), then the player climbs them and dunks. Three misses or wrong
-  fixes end the run. Best score is kept in localStorage. Config comes from the
-  scene's data-cfg attribute; keyboard only starts a game while it's on screen.
+- `game.js` — "Data rush", the hero game, drawn on a canvas. Data packets
+  slide along three lanes toward the X, Y and Z buttons; press the lane's
+  button as a packet arrives: X ingests (API, CSV, LOG), Y tests (NULL, DUP,
+  TYPO), Z models (JOIN, SUM, DIM). Four levels (raw data, warehouse, dbt run,
+  dashboard), each faster, on a chiptune beat made with Web Audio; hits play
+  the melody, combos multiply, a snowflake packet doubles points for a while.
+  Misses drain the trust bar; clearing all four ends with the player dunking
+  off the bars, then a rank and a "Book a call" button. While idle the game
+  plays itself silently. Big X/Y/Z buttons sit under the screen for phones.
+  Best score and the sound setting are kept in localStorage; the keyboard only
+  starts a game while it's on screen, and the game pauses when scrolled away.
 - `logos/` — client logos, shown in one colour via a CSS filter
 - `styles.css` — mobile-first; base styles are the phone layout, `@media
   (min-width: 640px)` and `(min-width: 900px)` add the wider layouts
