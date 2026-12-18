@@ -19,7 +19,7 @@ from the `main` branch (CNAME `xyzdata.co`).
 
 - `index.html` — the whole page, in section order:
   header · hero (headline + playable pixel-art "screen", see game.js) · client
-  logos · client logos · problem (X/Y/Z cards) · the chain (four levels;
+  logos · problem (X/Y/Z cards) · the chain (four levels;
   dbt level is the highlighted "core") · selected work · how we work (three
   stages) · Malt reviews · about · CTA ("Press start") · footer
 - `game.js` — "pipeline rush", the hero game. Data blocks slide toward the
