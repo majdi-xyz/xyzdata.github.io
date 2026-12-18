@@ -267,3 +267,15 @@ h3 { font-size: 21px; line-height: 1.25; }
 .quote figcaption span { color: var(--ink-3); }
 .logo-row .logo-text { font-size: 19px; letter-spacing: -.01em; }
 @media (min-width: 900px) { .quote { padding: 44px 52px; } .quote blockquote p { font-size: 20px; } }
+
+/* ---------- the playable screen ---------- */
+.screen-bar button.key { border: 0; cursor: pointer; font-family: var(--display); transition: transform .08s ease, box-shadow .08s ease; }
+.screen-bar button.key:hover { transform: translateY(-1px); }
+.screen-bar button.key:active { transform: translateY(2px); box-shadow: inset 0 -1px 0 rgba(0,0,0,.22); }
+.screen-bar button.key:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+.screen-status { min-width: 0; }
+.scene .lbl { opacity: 0; transition: opacity .2s ease; }
+.scene .lbl.on { opacity: 1; }
+.scene .bar.on rect:first-child { fill: var(--yellow); }
+.hero-tip { font: 400 9px/1.6 var(--pixel); color: var(--ink-3); text-align: center; margin-top: 14px; text-transform: uppercase; }
+.screen-bar.playing .screen-hint { display: none; }

@@ -18,10 +18,12 @@ from the `main` branch (CNAME `xyzdata.co`).
 ## Files
 
 - `index.html` — the whole page, in section order:
-  header · hero (headline + pixel-art "screen": a player runs up a bar chart
-  and dunks) · client logos · problem (X/Y/Z cards) · the chain (four levels;
+  header · hero (headline + playable pixel-art "screen": press X, Y or Z and
+  the player climbs four bars, Ingest, Store, Model, Use, then dunks) · client logos · problem (X/Y/Z cards) · the chain (four levels;
   dbt level is the highlighted "core") · selected work · how we work (three
   stages) · Malt reviews · about · CTA ("Press start") · footer
+- `game.js` — the hero mini-game; reads its path from the scene's data-* attributes,
+  respects prefers-reduced-motion
 - `logos/` — client logos, shown in one colour via a CSS filter
 - `styles.css` — mobile-first; base styles are the phone layout, `@media
   (min-width: 640px)` and `(min-width: 900px)` add the wider layouts
@@ -57,7 +59,10 @@ from the `main` branch (CNAME `xyzdata.co`).
   stars; Luca, Behind the app, five; Jean, Givaudan Digital Factory, four),
   plus Alexandre Touzet's recommendation, quoted as Majdi supplied it. Never
   invent review text.
-- CTA everywhere is "Book a short call" → mailto:contact@xyzdata.co.
+- Booking buttons go to Calendly: https://calendly.com/majdi-xyzdata/30min.
+  The email link (contact@xyzdata.co) stays next to the final CTA.
+- The client strip reads "Teams I've built with or advised" (The Forecasting
+  Company was advisory work).
 
 ## Local preview
 
