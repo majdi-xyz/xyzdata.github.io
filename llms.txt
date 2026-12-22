@@ -1,0 +1,38 @@
+# xyzdata
+
+> xyzdata is the data engineering practice of Majdi Rabia, a senior data engineer based in Paris. He designs and builds end-to-end data platforms for companies worldwide: ingestion, a warehouse on Snowflake or BigQuery, dbt models with tests, then dashboards and AI on top. He works remotely, in English, French and Arabic.
+
+## Who it is for
+
+Scale-ups, multi-site operators and international groups whose data sits in too many tools: sources that break, a cloud bill that keeps rising, two totals for the same number, or AI projects blocked by messy data.
+
+## What he does
+
+- Ingest: every source pulled on a schedule (APIs, databases, files), orchestrated with Airflow or Kestra in Python and SQL.
+- Store: a warehouse designed for speed and cost on Snowflake, BigQuery or Azure.
+- Model: dbt in production, with Kimball or Data Vault modelling, a test on every model, documentation, CI/CD and a semantic layer.
+- Use: dashboards (Power BI, Looker Studio, Tableau, Domo) and LLMs that automate analysis on top of trusted models.
+
+## How an engagement works
+
+- Diagnostic: two weeks, fixed price. A written report and a quoted plan.
+- Build: about two months. Ingestion, warehouse, dbt models with tests and the first dashboards, documented and handed over.
+- Run: monthly. Ongoing data lead: new sources, new reports, forecasting and AI.
+
+## Selected work
+
+- Givaudan: moved the data platform to Snowflake, with Airflow orchestration and Python pipelines.
+- Looping Experiences: unified more than ten sources (ticketing, food, retail, season passes) into one platform, modelled in dbt on Snowflake.
+- Dohe Global: turned coaching reports into progress metrics with LLMs and a dashboard.
+- Also built with or advised: The Forecasting Company, Mooncard, Behind the app.
+
+## About Majdi Rabia
+
+More than ten years building data platforms at scale-ups and international groups. Founder and former CTO of Fairphonic. Studied statistics in Singapore and engineering at ENSTA Paris. Teaches AI and entrepreneurship at HEC Paris and ENSTA. Rated 4.7/5 by clients on Malt.
+
+## Contact
+
+- Website: https://xyzdata.co/
+- Book a call: https://calendly.com/majdi-xyzdata/30min
+- Email: contact@xyzdata.co
+- Malt profile: https://www.malt.fr/profile/majdirabia1

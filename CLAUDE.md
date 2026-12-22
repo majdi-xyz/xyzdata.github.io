@@ -25,8 +25,9 @@ from the `main` branch (CNAME `xyzdata.co`).
 - `game.js` — "Data rush", the hero game, drawn on a canvas. Data packets
   slide along three lanes toward the X, Y and Z buttons; press the lane's
   button as a packet arrives: X ingests (API, CSV, LOG), Y tests (NULL, DUP,
-  TYPO), Z models (JOIN, SUM, DIM). Four levels (raw data, warehouse, dbt run,
-  dashboard), each faster, on a chiptune beat made with Web Audio; hits play
+  TYPO), Z models (JOIN, SUM, DIM). Four levels, each named after a problem
+  companies really have (sources that break, the cloud bill, two totals for
+  one number, AI on messy data), each faster, on a chiptune beat made with Web Audio; hits play
   the melody, combos multiply, a snowflake packet doubles points for a while.
   Misses drain the trust bar; clearing all four ends with the player dunking
   off the bars, then a rank and a "Book a call" button. While idle the game
@@ -41,6 +42,10 @@ from the `main` branch (CNAME `xyzdata.co`).
   `xyzdata-logo-light.svg` / `@2x.png` are for dark backgrounds; `favicon.svg`
   is the buttons alone on cream.
 - `og.png` — share image (1200×630), referenced by og:image / twitter:image
+- `robots.txt`, `sitemap.xml`, `llms.txt` — for search engines and LLMs.
+  `llms.txt` is a plain summary of the page: update it when the offer, the
+  clients or the contact details change. `index.html` also carries a JSON-LD
+  block (ProfessionalService) in its head.
 
 ## Design rules
 
@@ -69,7 +74,10 @@ from the `main` branch (CNAME `xyzdata.co`).
   plus Alexandre Touzet's recommendation, quoted as Majdi supplied it. Never
   invent review text.
 - Booking buttons go to Calendly: https://calendly.com/majdi-xyzdata/30min.
-  The email link (contact@xyzdata.co) stays next to the final CTA.
+  The email link (contact@xyzdata.co) sits under the hero buttons and next to
+  the final CTA.
+- The hero says who it is for (scale-ups, multi-site operators, international
+  groups) and that Majdi works remotely in English across time zones.
 - The client strip reads "Teams I've built with or advised" (The Forecasting
   Company was advisory work).
 

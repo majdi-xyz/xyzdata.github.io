@@ -1,8 +1,9 @@
 /* Data rush: the hero game.
    Data packets slide along three lanes toward the X, Y and Z buttons.
    Press the lane's button as a packet reaches it: X ingests, Y tests, Z models.
-   Four levels (raw data, warehouse, dbt run, dashboard), each faster, on a
-   chiptune beat. Hits play the melody, combos multiply, a snowflake packet
+   Four levels, each one a problem companies really have (sources that break,
+   the cloud bill, two totals for one number, AI on messy data), each faster,
+   on a chiptune beat. Hits play the melody, combos multiply, a snowflake packet
    doubles everything for a while. Clear all four and the player dunks. */
 (() => {
     'use strict';
@@ -27,11 +28,16 @@
         { key: 'z', col: RED, light: '#FF8A86', dark: '#A81F1B', txt: WHITE, words: ['JOIN', 'SUM', 'DIM', 'KPI'] },
     ];
     const LY = [15, 37, 59], LH = 20, HIT_X = 13, SPAWN_X = 204;
+    // each level is a problem companies really have; its packets speak that problem
     const LEVELS = [
-        { tag: 'RAW', name: 'RAW DATA', sub: 'LOAD THE SOURCES', bpm: 116, lead: 1.9, on: .72, off: 0, chord: 0, snow: 0 },
-        { tag: 'STORE', name: 'WAREHOUSE', sub: 'STORE IT CLEAN', bpm: 124, lead: 1.6, on: .82, off: .2, chord: 0, snow: 1 },
-        { tag: 'DBT', name: 'DBT RUN', sub: 'MODEL AND TEST', bpm: 132, lead: 1.45, on: .88, off: .3, chord: .14, snow: 1 },
-        { tag: 'SHIP', name: 'DASHBOARD', sub: 'SHIP IT TO THE BOARD', bpm: 140, lead: 1.3, on: .92, off: .36, chord: .18, snow: 1 },
+        { tag: 'SOURCES', name: 'SOURCES BREAK', sub: 'FIX: INGEST THEM ALL', lost: 'broken sources', bpm: 116, lead: 1.9, on: .72, off: 0, chord: 0, snow: 0,
+          words: [['API', 'CRM', 'POS', 'CSV'], ['NULL', 'DUP', 'LATE', 'TYPO'], ['JOIN', 'KEY', 'MAP', 'DIM']] },
+        { tag: 'COST', name: 'CLOUD BILL UP', sub: 'FIX: STORE IT LEAN', lost: 'the cloud bill', bpm: 124, lead: 1.6, on: .82, off: .2, chord: 0, snow: 1,
+          words: [['LOAD', 'SYNC', 'COPY', 'LOG'], ['SCAN', 'IDLE', 'FULL', 'DUP'], ['VIEW', 'AGG', 'TRIM', 'SUM']] },
+        { tag: 'TRUST', name: 'TWO TOTALS', sub: 'FIX: ONE TESTED MODEL', lost: 'two totals for one number', bpm: 132, lead: 1.45, on: .88, off: .3, chord: .14, snow: 1,
+          words: [['CRM', 'ERP', 'POS', 'XLS'], ['DIFF', 'GAP', 'NULL', 'DUP'], ['KPI', 'FACT', 'DIM', 'SUM']] },
+        { tag: 'AI', name: 'AI ON A MESS', sub: 'FIX: MODEL IT FIRST', lost: 'AI on messy data', bpm: 140, lead: 1.3, on: .92, off: .36, chord: .18, snow: 1,
+          words: [['DOCS', 'LOGS', 'API', 'PDF'], ['NULL', 'OLD', 'GAP', 'TYPO'], ['KPI', 'DEF', 'DOC', 'DIM']] },
     ];
     const INTRO = 4, PLAY = 24;
     const PERFECT = .07, GOOD = .145;
@@ -127,7 +133,7 @@
     /* ---------- the song: beats and notes ---------- */
     function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
     function makeNote(t, lane, li, snow) {
-        return { t, lane, li, lead: LEVELS[li].lead, word: pick(LANES[lane].words), snow: !!snow, hit: false, miss: false };
+        return { t, lane, li, lead: LEVELS[li].lead, word: pick(LEVELS[li].words[lane]), snow: !!snow, hit: false, miss: false };
     }
     function build() {
         const beats = [], notes = [];
@@ -331,7 +337,7 @@
             else if (acc >= .8) { rank = 'A'; title = 'Analytics engineer'; }
             else if (acc >= .62) { rank = 'B'; title = 'Pipeline apprentice'; }
             else { rank = 'C'; title = 'Spreadsheet survivor'; }
-        } else { rank = '!'; title = 'Pipeline broken at ' + LEVELS[level()].name.toLowerCase(); }
+        } else { rank = '!'; title = 'Stopped by ' + LEVELS[level()].lost; }
         res.querySelector('.res-rank').textContent = rank;
         res.querySelector('.res-title').textContent = title;
         res.querySelector('.res-stats').textContent =
@@ -480,8 +486,8 @@
         const b = song.beats[bi];
         if (b.play) return;
         const L = LEVELS[b.li], a = Math.min(1, (L.start - g) / b.dur * 1.2);
-        plate(36, 19, 120, 58, .9 * a);
-        T('LEVEL ' + (b.li + 1) + '/4', 96, 25, 5, YEL, 'center', a);
+        plate(30, 19, 132, 58, .9 * a);
+        T('PROBLEM ' + (b.li + 1) + '/4', 96, 25, 5, YEL, 'center', a);
         T(L.name, 96, 35, 9, WHITE, 'center', a);
         T(L.sub, 96, 48, 5, SKY, 'center', a);
         T(['3', '2', '1', 'GO!'][b.i], 96, 60, 9, b.i === 3 ? YEL : WHITE, 'center', a);
@@ -497,7 +503,7 @@
                 ['X', 'Y', 'Z'].forEach((k, i) => T(k, 105 + i * 10, 47, 6, [SKY, YEL, '#FF8A86'][i], 'center'));
             }
         }
-        T('CATCH EACH PACKET', 96, 61, 5, SKY, 'center');
+        T('FIX FOUR DATA PROBLEMS', 96, 61, 5, SKY, 'center');
     }
 
     /* the final dunk, off the four bars */
@@ -540,6 +546,7 @@
         const ta = Math.min(1, w / .4);
         T('DATA TRUSTED!', 8, 8, 8, YEL, 'left', ta);
         T(fmt(rows) + ' ROWS', 8, 20, 5, WHITE, 'left', ta);
+        T('ALL 4 PROBLEMS FIXED', 8, 29, 5, SKY, 'left', ta);
     }
 
     /* ---------- wiring ---------- */
