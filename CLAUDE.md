@@ -44,8 +44,8 @@ from the `main` branch (CNAME `xyzdata.co`).
 - `og.png` — share image (1200×630), referenced by og:image / twitter:image
 - Analytics: Umami (cookieless). Links carry `data-umami-event` attributes
   (`book-call`, `email`, `malt-profile`, with a `place`), and game.js sends
-  `game-start`, `game-win` and `game-over`. They do nothing until the Umami
-  script tag is in the head.
+  `game-start`, `game-win` and `game-over`. The Umami script tag is in the head,
+  limited to xyzdata.co with `data-domains` so local previews are not counted.
 - `robots.txt`, `sitemap.xml`, `llms.txt` — for search engines and LLMs.
   `llms.txt` is a plain summary of the page: update it when the offer, the
   clients or the contact details change. `index.html` also carries a JSON-LD
