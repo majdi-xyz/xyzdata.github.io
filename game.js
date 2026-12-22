@@ -188,7 +188,11 @@
 
     function showHi() { if (hiEl) hiEl.textContent = 'HI ' + fmt(best); }
 
+    // counts plays in the site's analytics, when a tracker is loaded
+    function track(name, data) { try { if (window.umami) window.umami.track(name, data); } catch (e) {} }
+
     function start() {
+        track('game-start');
         audio();
         song = build(); bi = 0; si = 0;
         rows = 0; combo = 0; maxCombo = 0; trust = 100; perfect = 0; good = 0; missed = 0;
@@ -344,6 +348,7 @@
             [fmt(rows) + ' rows', Math.round(acc * 100) + '% clean', 'combo ' + maxCombo, isBest ? 'new best!' : 'best ' + fmt(best)]
                 .map(x => x.replace(/ /g, '\u00a0')).join(' · ');
         res.hidden = false;
+        track(won ? 'game-win' : 'game-over', won ? { rank, rows } : { level: LEVELS[level()].tag, rows });
         draw();
     }
 
