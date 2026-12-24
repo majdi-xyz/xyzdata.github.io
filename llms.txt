@@ -17,7 +17,7 @@ Scale-ups, multi-site operators and international groups whose data sits in too 
 
 Page: https://xyzdata.co/world-models/
 
-For labs and startups building world models for robotics, driving, games and simulation. Majdi builds the data pipelines underneath the model: raw video, robot and driving logs and simulator output turned into clean, action-labelled, traceable training data. That covers ingestion at scale, a catalogue where every clip is a row (source, licence, length, frame rate, sensors), tests for sync, cuts, duplicates and coverage, dataset versions, training and evaluation sets with dataset cards, and help scoping how to obtain data that does not exist yet. World models are a new field for him; the data engineering is ten years of practice.
+For labs and startups building world models for robotics, driving, games and simulation. Majdi builds the data pipelines underneath the model: raw video, robot and driving logs and simulator output turned into clean, tested, traceable training data. That covers ingestion at scale, a catalogue where every clip is a row (source, licence, length, frame rate, sensors), tests for sync, cuts, duplicates and coverage, dataset versions, training and evaluation sets with dataset cards, and mapping the gap between the data a team has and what its model needs. World models are a new field for him; the data engineering is ten years of practice.
 
 ## How an engagement works
 
