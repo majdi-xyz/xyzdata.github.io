@@ -316,3 +316,18 @@ h3 { font-size: 21px; line-height: 1.25; }
 .hero-tip { font: 400 9px/1.6 var(--pixel); color: var(--ink-3); text-align: center; margin-top: 16px; text-transform: uppercase; }
 .tip-touch { display: none; }
 @media (hover: none) and (pointer: coarse) { .tip-keys { display: none; } .tip-touch { display: inline; } }
+
+/* ---------- link to the world models page ---------- */
+.newsbar {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    background: var(--ink); color: var(--white); padding: 11px var(--gutter);
+    font-size: 15px; font-weight: 600; line-height: 1.3;
+}
+.newsbar span:last-child::after { content: ' \2192'; color: var(--yellow); }
+.newsbar:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+.newsbar-tag, .nav-new::after {
+    font: 400 8px/1 var(--pixel); text-transform: uppercase; color: var(--ink);
+    background: var(--yellow); border-radius: 4px; padding: 5px 6px; flex: none;
+}
+.nav-new::after { content: 'New'; margin-left: 8px; vertical-align: 2px; }
+.about-last .link-arrow { margin-left: 6px; }

@@ -13,6 +13,12 @@ Scale-ups, multi-site operators and international groups whose data sits in too 
 - Model: dbt in production, with Kimball or Data Vault modelling, a test on every model, documentation, CI/CD and a semantic layer.
 - Use: dashboards (Power BI, Looker Studio, Tableau, Domo) and LLMs that automate analysis on top of trusted models.
 
+## Data for world models
+
+Page: https://xyzdata.co/world-models/
+
+For labs and startups building world models for robotics, driving, games and simulation. Majdi builds the data pipelines underneath the model: raw video, robot and driving logs and simulator output turned into clean, action-labelled, traceable training data. That covers ingestion at scale, a catalogue where every clip is a row (source, licence, length, frame rate, sensors), tests for sync, cuts, duplicates and coverage, dataset versions, training and evaluation sets with dataset cards, and help scoping how to obtain data that does not exist yet. World models are a new field for him; the data engineering is ten years of practice.
+
 ## How an engagement works
 
 - Diagnostic: two weeks, fixed price. A written report and a quoted plan.

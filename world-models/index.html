@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xyzdata — Data for world models</title>
+    <meta name="description" content="I build the data pipelines behind world models: raw video, robot and driving logs and simulator output turned into clean, action-labelled, traceable training data. Data engineer in Paris.">
+    <meta property="og:title" content="xyzdata — Data for world models">
+    <meta property="og:description" content="Raw footage in, training data out. Pipelines for video, sensor and simulation data, built by one senior data engineer.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://xyzdata.co/world-models/">
+    <meta property="og:image" content="https://xyzdata.co/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="xyzdata: X, Y and Z arcade buttons next to a pixel-art player dunking off a bar chart.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="xyzdata — Data for world models">
+    <meta name="twitter:description" content="Raw footage in, training data out. Pipelines for video, sensor and simulation data.">
+    <meta name="twitter:image" content="https://xyzdata.co/og.png">
+    <link rel="canonical" href="https://xyzdata.co/world-models/">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Press+Start+2P&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css?v=rush5">
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="cdd34f47-e697-4453-bf24-434dd231e16c" data-domains="xyzdata.co"></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="wrap nav">
+            <a href="../" class="nav-logo" aria-label="xyzdata home">
+                <img src="../xyzdata-logo.svg" alt="xyzdata" width="164" height="46">
+            </a>
+            <nav class="nav-menu" aria-label="Main">
+                <a href="#problem">The data</a>
+                <a href="#chain">What I build</a>
+                <a href="#how">How</a>
+                <a href="../">Main site</a>
+            </nav>
+            <a data-umami-event="book-call" data-umami-event-place="wm-header" href="https://calendly.com/majdi-xyzdata/30min" class="btn btn-ink nav-cta" target="_blank" rel="noopener">Book a call</a>
+        </div>
+    </header>
+
+    <main id="top">
+
+        <!-- ============ Hero ============ -->
+        <section class="hero">
+            <div class="wrap hero-grid">
+                <div class="hero-copy">
+                    <p class="hud">Data for world models</p>
+                    <h1>Raw footage in. Training data out.</h1>
+                    <p class="hero-sub">You train the model. I build what feeds it: pipelines that turn video, robot and driving logs and simulator output into clean, action-labelled, traceable training data.</p>
+                    <p class="hero-for">For labs and startups building world models for robotics, driving, games and simulation.</p>
+                    <div class="hero-actions">
+                        <a data-umami-event="book-call" data-umami-event-place="wm-hero" href="https://calendly.com/majdi-xyzdata/30min" class="btn btn-red" target="_blank" rel="noopener">Book a short call</a>
+                        <a href="#chain" class="link-arrow">See what I build</a>
+                    </div>
+                    <p class="hero-note">Based in Paris, working remotely in English with teams in any time zone. Prefer email? <a data-umami-event="email" data-umami-event-place="wm-hero" href="mailto:contact@xyzdata.co">contact@xyzdata.co</a></p>
+                </div>
+                <div class="hero-play">
+                <div class="screen" data-game data-theme="wm">
+                    <div class="screen-top"><span class="screen-title">Data rush</span><span class="screen-hi" data-hi>HI 0</span><button type="button" class="screen-mute" data-mute aria-pressed="true">Sound on</button></div>
+                    <div class="screen-view">
+                        <canvas class="scene" width="384" height="208" role="img" aria-label="Data rush, a pixel-art rhythm game. Data packets slide toward the X, Y and Z buttons: press each one as its packet arrives."></canvas>
+                        <div class="results" hidden>
+                            <p class="res-rank"></p>
+                            <p class="res-title"></p>
+                            <p class="res-stats"></p>
+                            <div class="res-actions">
+                                <button type="button" class="btn btn-yellow" data-again>Play again</button>
+                                <a data-umami-event="book-call" data-umami-event-place="wm-game" href="https://calendly.com/majdi-xyzdata/30min" class="btn btn-red" target="_blank" rel="noopener">Book a call</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pad" role="group" aria-label="Game buttons">
+                        <button type="button" class="pad-btn" data-lane="0" aria-label="X, ingest"><span class="key key-x">X</span><span class="pad-lbl">Ingest</span></button>
+                        <button type="button" class="pad-btn" data-lane="1" aria-label="Y, test"><span class="key key-y">Y</span><span class="pad-lbl">Test</span></button>
+                        <button type="button" class="pad-btn" data-lane="2" aria-label="Z, model"><span class="key key-z">Z</span><span class="pad-lbl">Model</span></button>
+                    </div>
+                </div>
+                <p class="hero-tip"><span class="tip-keys">Keys X, Y, Z or click the buttons</span><span class="tip-touch">Tap the buttons as packets reach them</span></p>
+                <p class="hero-cap">Four levels, four problems I fix for real: raw footage nobody can use, actions out of sync with the frames, data with no licence trail, and a storage bill that grows faster than the model.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Problem ============ -->
+        <section id="problem" class="section">
+            <div class="wrap">
+                <div class="sec-head">
+                    <p class="hud">The problem</p>
+                    <h2>Video is everywhere. Training data is not.</h2>
+                </div>
+                <div class="cards">
+                    <article class="card"><span class="key key-x">X</span><h3>Raw footage is not a dataset.</h3><p>Thousands of hours of video, robot logs and simulator runs, sitting in buckets. Each with its own format, frame rate and clock.</p></article>
+                    <article class="card"><span class="key key-y">Y</span><h3>Actions and frames drift apart.</h3><p>A world model needs to know what was done, not only what was seen. Action labels are missing, late, or out of sync with the frames.</p></article>
+                    <article class="card"><span class="key key-z">Z</span><h3>Nobody can say what the model saw.</h3><p>Duplicates, scene cuts, frozen frames. And no record of where a clip came from, or whether you may train on it.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ The chain ============ -->
+        <section id="chain" class="section section-blue">
+            <div class="wrap">
+                <div class="sec-head">
+                    <p class="hud hud-light">What I build</p>
+                    <h2>Four levels, from raw footage to training runs.</h2>
+                    <p class="lead">Research teams are built to train models. The plumbing underneath is a different job. It's mine.</p>
+                </div>
+                <ol class="levels">
+                    <li class="level">
+                        <p class="level-tag">Level one</p>
+                        <h3>Ingest</h3>
+                        <p>Video, robot and driving logs, game captures and simulator output, pulled in at scale. Resumable, logged, and re-runnable when a source changes.</p>
+                        <ul class="chips"><li>Video</li><li>Sensor logs</li><li>Sim output</li><li>Python</li></ul>
+                    </li>
+                    <li class="level">
+                        <p class="level-tag">Level two</p>
+                        <h3>Store</h3>
+                        <p>Pixels in cheap object storage, and a catalogue where every clip is a row: source, licence, length, frame rate, sensors. Designed so the bill doesn't grow faster than the model.</p>
+                        <ul class="chips"><li>Object storage</li><li class="chip-star">Snowflake</li><li>BigQuery</li></ul>
+                    </li>
+                    <li class="level level-boss">
+                        <p class="level-tag">Level three · the core</p>
+                        <h3>Model</h3>
+                        <p>The dbt discipline, applied to clips: tests for sync, cuts, duplicates and coverage, a lineage for every sample, and dataset versions you can reproduce.</p>
+                        <ul class="chips"><li class="chip-star">dbt</li><li>Tests</li><li>Lineage</li><li>Versions</li></ul>
+                    </li>
+                    <li class="level">
+                        <p class="level-tag">Level four</p>
+                        <h3>Use</h3>
+                        <p>Training-ready sets and held-out evaluation sets, each with a dataset card. Plus a dashboard of coverage: what the model has seen, and what it hasn't.</p>
+                        <ul class="chips"><li>Training sets</li><li>Eval sets</li><li>Dataset cards</li><li>Dashboards</li></ul>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ Missing data ============ -->
+        <section id="source" class="section">
+            <div class="wrap">
+                <div class="sec-head">
+                    <p class="hud">Data you don't have yet</p>
+                    <h2>If it doesn't exist, I help you get it.</h2>
+                    <p class="lead">Tell me what your model needs to see. I scope how to get it with you: your own capture, partners or licensed sources. Then I build the pipeline that receives it, checks it and keeps the licence trail.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Work ============ -->
+        <section id="work" class="section section-paper">
+            <div class="wrap">
+                <div class="sec-head">
+                    <p class="hud">Same job, other worlds</p>
+                    <h2>A new field for me. The job I've done for ten years.</h2>
+                    <p class="lead">World models are new territory for me, and I'd rather say so. What isn't new: taking messy data from many sources and turning it into something a team can trust.</p>
+                </div>
+                <div class="cases">
+                    <article class="case"><p class="case-client">Looping Experiences</p><h3>More than ten sources, one platform.</h3><p>Ticketing, food, retail and season passes from every park, each in its own format, cleaned per source and modelled into one picture.</p></article>
+                    <article class="case"><p class="case-client">Dohe Global</p><h3>Free text turned into labels.</h3><p>Clear definitions of what progress means, and LLM prompts that read coaching reports and turn them into metrics a team can follow.</p></article>
+                    <article class="case"><p class="case-client">Givaudan</p><h3>A data platform moved to Snowflake.</h3><p>Snowflake for storage, Airflow for orchestration and Python pipelines for supplier data, inside an international group.</p></article>
+                </div>
+                <figure class="quote">
+                    <p class="hud">Recommendation</p>
+                    <blockquote>
+                        <p>I had the opportunity to hire and work with Majdi on a very strategic project combining data science and non-tech software at Givaudan in 2021.</p>
+                        <p>He did an outstanding job building the entire data tech solution from scratch in less than a month and then iterating. This is a masterpiece, especially in a B2B big international corporation during COVID-19.</p>
+                        <p>User-centric, startup cost efficient and agile thinking, he’s an experienced founder, you can feel it.</p>
+                        <p>I would love to work with Majdi again in the future.</p>
+                    </blockquote>
+                    <figcaption><b>Alexandre Touzet</b><span>Product owner, on the Givaudan project</span></figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ============ How ============ -->
+        <section id="how" class="section">
+            <div class="wrap">
+                <div class="sec-head">
+                    <p class="hud">How we work</p>
+                    <h2>Three stages. Fixed scope.</h2>
+                </div>
+                <ol class="stages">
+                    <li><p class="level-tag">Stage one · two weeks · fixed price</p><h3>Diagnostic</h3><p>I map the data you have: what's usable, what's labelled, what's licensed, and what's missing for the model you're training. You get a written report and a quoted plan, whether you build it with me or not.</p></li>
+                    <li><p class="level-tag">Stage two · about two months</p><h3>Build</h3><p>Ingestion, the clip catalogue, tests and the first training and evaluation sets, documented and handed over to your team as we go.</p></li>
+                    <li><p class="level-tag">Stage three · monthly</p><h3>Run</h3><p>I stay on as your data lead: new sources, new labels, new dataset versions, and the cost kept in check.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ About ============ -->
+        <section id="about" class="section section-paper">
+            <div class="wrap about">
+                <div class="about-photo" role="img" aria-label="Photo of Majdi Rabia"><span>MR</span></div>
+                <div class="about-text">
+                    <p class="hud">Player one</p>
+                    <h2>Majdi Rabia</h2>
+                    <p class="about-pull">I'm a data engineer, not a researcher. That's the point.</p>
+                    <p>For more than ten years I've built data platforms, at fast-growing scale-ups and at international groups. Before that: statistics in Singapore, engineering at ENSTA Paris, and Fairphonic, the music-tech company I founded and ran as CTO.</p>
+                    <p>I teach AI and entrepreneurship at HEC Paris and ENSTA, and I work in English, French and Arabic with teams anywhere.</p>
+                    <p class="about-last">I lead every engagement, start to finish. <a href="../#about" class="link-arrow">More on the main site</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CTA ============ -->
+        <section id="contact" class="section section-blue cta">
+            <div class="wrap">
+                <p class="hud hud-light">Ready, player two?</p>
+                <h2>Press start.</h2>
+                <p class="lead">Tell me what your model needs to see, and what data you have today. I'll tell you straight what I'd build first.</p>
+                <div class="cta-actions">
+                    <a data-umami-event="book-call" data-umami-event-place="wm-footer" href="https://calendly.com/majdi-xyzdata/30min" class="btn btn-yellow btn-lg" target="_blank" rel="noopener">Book a short call</a>
+                    <a data-umami-event="email" data-umami-event-place="wm-footer" href="mailto:contact@xyzdata.co" class="cta-email">contact@xyzdata.co</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="wrap footer-row">
+            <img src="../xyzdata-logo.svg" alt="xyzdata" width="136" height="38" class="footer-logo">
+            <p>Data for world models · Data engineering · Paris</p>
+            <p>&copy; XYZ Data</p>
+        </div>
+    </footer>
+
+    <script src="../game.js?v=rush5" defer></script>
+    <script src="../signals.js?v=1" defer></script>
+</body>
+</html>

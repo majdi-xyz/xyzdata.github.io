@@ -22,6 +22,13 @@ from the `main` branch (CNAME `xyzdata.co`).
   logos · problem (X/Y/Z cards) · the chain (four levels;
   dbt level is the highlighted "core") · selected work · how we work (three
   stages) · Malt reviews · about · CTA ("Press start") · footer
+- `world-models/index.html` — a second page, "Data for world models", for labs
+  and startups building world models (linked from the nav and a bar on top of
+  the home page). Same design and the same three stages. It reuses the home
+  page's styles, game and client cases through `../` paths; its game runs with
+  `data-theme="wm"`, which swaps the level names and packet words in game.js.
+  World models are a new field for Majdi and the page says so: never claim
+  past world-model clients, datasets he owns, or results there.
 - `game.js` — "Data rush", the hero game, drawn on a canvas. Data packets
   slide along three lanes toward the X, Y and Z buttons; press the lane's
   button as a packet arrives: X ingests (API, CSV, LOG), Y tests (NULL, DUP,

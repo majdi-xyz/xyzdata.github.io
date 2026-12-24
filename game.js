@@ -39,6 +39,27 @@
         { tag: 'AI', name: 'AI ON A MESS', sub: 'FIX: MODEL IT FIRST', lost: 'AI on messy data', bpm: 140, lead: 1.3, on: .92, off: .36, chord: .18, snow: 1,
           words: [['DOCS', 'LOGS', 'API', 'PDF'], ['NULL', 'OLD', 'GAP', 'TYPO'], ['KPI', 'DEF', 'DOC', 'DIM']] },
     ];
+    // other pages can retheme the levels: <div data-game data-theme="wm">
+    const THEMES = {
+        wm: {   // data for world models
+            lanes: [['VID', 'LOG', 'SIM', 'IMU'], ['CUT', 'DUP', 'BLUR', 'LAG'], ['CLIP', 'POSE', 'ACT', 'TAG']],
+            levels: [
+                { tag: 'RAW', name: 'RAW FOOTAGE', sub: 'FIX: INGEST IT ALL', lost: 'raw footage nobody can use',
+                  words: [['VID', 'LOG', 'SIM', 'IMU'], ['CUT', 'DUP', 'BLUR', 'NULL'], ['CLIP', 'POSE', 'ACT', 'TAG']] },
+                { tag: 'SYNC', name: 'OUT OF SYNC', sub: 'FIX: TEST EVERY CLIP', lost: 'actions out of sync',
+                  words: [['CAM', 'LOG', 'IMU', 'GPS'], ['LAG', 'GAP', 'SKIP', 'NULL'], ['ACT', 'STEP', 'POSE', 'TIME']] },
+                { tag: 'RIGHTS', name: 'WHOSE DATA?', sub: 'FIX: TRACK THE SOURCE', lost: 'data with no licence trail',
+                  words: [['WEB', 'GAME', 'CAR', 'LAB'], ['COPY', 'FACE', 'DUP', 'NULL'], ['SRC', 'LIC', 'CARD', 'TAG']] },
+                { tag: 'SCALE', name: 'BILL AT SCALE', sub: 'FIX: STORE IT LEAN', lost: 'the storage bill',
+                  words: [['VID', 'SIM', 'LOG', '4K'], ['DUP', 'IDLE', 'COLD', 'FULL'], ['TRIM', 'EVAL', 'SET', 'CLIP']] },
+            ],
+        },
+    };
+    const theme = THEMES[root.dataset.theme];
+    if (theme) {
+        LANES.forEach((L, i) => { L.words = theme.lanes[i]; });
+        LEVELS.forEach((L, i) => Object.assign(L, theme.levels[i]));
+    }
     const INTRO = 4, PLAY = 24;
     const PERFECT = .07, GOOD = .145;
 
